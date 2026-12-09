@@ -9,7 +9,7 @@ import './LandingScene.css';
 function App(){
  const screen=useRef<HTMLDivElement>(null),landing=useRef<HTMLDivElement>(null),closeButton=useRef<HTMLButtonElement>(null);
  const [scale,setScale]=useState(1),[open,setOpen]=useState(false),[flow,setFlow]=useState('ticket');
- useEffect(()=>{if(!open)return;closeButton.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('.flow-modal-backdrop')){e.preventDefault();setOpen(false)}};window.addEventListener('keydown',key);return()=>{window.removeEventListener('keydown',key);landing.current?.focus()}},[open]);
+ useEffect(()=>{if(!open)return;closeButton.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('.flow-modal-backdrop,[data-notification-panel]')){e.preventDefault();setOpen(false)}};window.addEventListener('keydown',key);return()=>{window.removeEventListener('keydown',key);landing.current?.focus()}},[open]);
  useLayoutEffect(()=>{
   const observer=new ResizeObserver(([entry])=>setScale(entry.contentRect.width/1440));
   if(screen.current){setScale(screen.current.clientWidth/1440);observer.observe(screen.current)}

@@ -1,3 +1,4 @@
+import {ProfileActions} from "./Notifications";
 import HotelResults from "./HotelResults";
 import React,{useState} from "react";
 import "./Flow.css";
@@ -81,21 +82,7 @@ export default function HotelSearch({onClose,onChoose,tripTitle,city,dates,offic
             {tripTitle}
           </p>
         </div>
-        <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:21059" data-name="Profile">
-          <div className="[word-break:break-word] content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] gap-[4px] items-end leading-none not-italic relative shrink-0 text-[16px] w-[76px]" data-node-id="374:21060">
-            <p className="relative shrink-0 text-[#333] text-right w-full" data-node-id="374:21061">{` Антон А.`}</p>
-            <p className="relative shrink-0 text-[#79818c] w-full" data-node-id="374:21062">
-              Дизайнер
-            </p>
-          </div>
-          <div className="bg-[#f2f4f7] content-stretch flex items-start relative rounded-[12px] shrink-0 size-[46px]" data-node-id="374:21063" data-name="Avatar">
-            <div className="overflow-clip relative rounded-[12px] shrink-0 size-[46px]" data-node-id="374:21064" data-name="Frame">
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[56.717px] left-[calc(50%+6.6px)] top-[calc(50%+10.36px)] w-[43.196px]" data-node-id="374:21065" data-name="Group">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProfileActions/>
       </div>
       <div className="absolute content-stretch flex items-start justify-between left-[172px] top-[130px] w-[1204px]" data-node-id="374:21069">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-start not-italic relative shrink-0" data-node-id="374:21070" data-name="Title">

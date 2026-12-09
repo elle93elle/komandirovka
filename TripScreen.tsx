@@ -1,3 +1,5 @@
+import {NotificationContext,NotificationPopover} from "./Notifications";
+import {ProfileActions} from "./Notifications";
 import TripList from './TripList';
 import React, {useState, useRef, useEffect} from 'react';
 import ReelMotion from './ReelMotion';
@@ -160,13 +162,14 @@ function ReelCard({item}) {return (<div className="bg-white content-stretch flex
 export default function TripScreen({initialFlow='ticket'}) {
  const [tripTitle,setTripTitle]=useState(()=>{try{return localStorage.getItem('tbank-trip-name')||'Новая командировка'}catch{return 'Новая командировка'}});
  const [mode,setMode]=useState<'auto'|'manual'>('auto');
- const [screen,setScreen]=useState<'variants'|'flight'|'hotel'|'review'|'trip'|'list'|'edit'|null>(initialFlow==='edit'?'list':null);
+ const [screen,setScreen]=useState<'variants'|'flight'|'hotel'|'review'|'trip'|'list'|'edit'|null>(initialFlow!=='ticket'?'list':null);
  const [tripCity,setTripCity]=useState('Казань');
  const [tripDates,setTripDates]=useState('8 – 11 дек');
  const [officeTime,setOfficeTime]=useState('11:00');
  const [project,setProject]=useState('Развитие корпоративного портала');
  const [returnTo,setReturnTo]=useState<'review'|'trip'|'edit'|null>(null);
- const savedEdits=useRef(new Map());
+ const [unavailable,setUnavailable]=useState(initialFlow==='unavailable'),[unread,setUnread]=useState(initialFlow==='unavailable'),[noticeOpen,setNoticeOpen]=useState(false);
+ const savedEdits=useRef(new Map()),pendingEdits=useRef(new Map());
  const [editingIndex,setEditingIndex]=useState(0),[lastChangeEvent,setLastChangeEvent]=useState('Изменен перелет');
  const [editingTrip,setEditingTrip]=useState(false),[baseline,setBaseline]=useState<any>(null),[resubmitted,setResubmitted]=useState(false),[limitReason,setLimitReason]=useState('');
  const [validation,setValidation]=useState('');
@@ -210,17 +213,26 @@ export default function TripScreen({initialFlow='ticket'}) {
  const pickedHotel=mode==='manual'?hotelOptions[manualSelection.hotel??0]:hotelOptions[bundle?.hotelIndex??[0,4,1][hotel]];
  const pickedFlight=mode==='manual'?(manualSelection.flightOverride??flightOptions[manualSelection.flight??0]):{...flightOptions[0],...activeHotel};
  const trip={id:'D4BE07F3',title:tripTitle==='Новая командировка'?'Командировка в '+tripCity:tripTitle,city:tripCity,dates:tripDates,officeTime,project,purpose,hotel:pickedHotel,flight:pickedFlight,room:rooms[mode==='manual'?(manualSelection.room??0):0],skipFlight:mode==='manual'&&manualSelection.skipFlight,skipHotel:mode==='manual'&&manualSelection.skipHotel};
- const currentDraft={flight:manualSelection.flight,hotel:manualSelection.hotel,room:manualSelection.room,skipFlight:manualSelection.skipFlight,skipHotel:manualSelection.skipHotel,city:tripCity,dates:tripDates,project,purpose,title:tripTitle,officeTime};
+ const currentDraft={flight:manualSelection.flight,hotel:manualSelection.hotel,room:manualSelection.room,skipFlight:manualSelection.skipFlight,skipHotel:manualSelection.skipHotel,city:tripCity,dates:tripDates,project,purpose,title:tripTitle,officeTime,needsFlightReplacement:unavailable&&editingIndex===0};
  const editChanged=editingTrip&&baseline!==null&&JSON.stringify(currentDraft)!==JSON.stringify(baseline);
- const changedEvent=baseline&&manualSelection.flight!==baseline.flight?'Изменен перелет':baseline&&(manualSelection.hotel!==baseline.hotel||manualSelection.room!==baseline.room)?'Изменено проживание':'Изменены данные поездки';
+ const changedEvent=baseline&&(manualSelection.flight!==baseline.flight||currentDraft.needsFlightReplacement!==baseline.needsFlightReplacement)?'Изменен перелет':baseline&&(manualSelection.hotel!==baseline.hotel||manualSelection.room!==baseline.room)?'Изменено проживание':'Изменены данные поездки';
  const history=resubmitted?[["Заявка отправлена на повторное согласование","Сегодня, 14:15"],[lastChangeEvent,"Сегодня, 14:05"]]:editChanged?[[changedEvent,"Сейчас"],["Командировка согласована","Сегодня, 14:05"]]:[["Командировка согласована","Вчера, 14:33"],["Заявка отправлена на согласование","Вчера, 12:08"]];
  function openEdit(index=0){
-  setEditingIndex(index);const saved=savedEdits.current.get(index);if(saved){const d=saved.draft;setEditingTrip(true);setResubmitted(true);setLastChangeEvent(saved.event);setTripCity(d.city);setTripDates(d.dates);setTripTitle(d.title);setProject(d.project);setPurpose(d.purpose);setOfficeTime(d.officeTime);setMode('manual');setManualSelection(saved.selection);setBaseline(d);setReturnTo(null);setScreen('edit');return}
+  setEditingIndex(index);const pending=pendingEdits.current.get(index);if(pending){const d=pending.draft;setEditingTrip(true);setResubmitted(false);setTripCity(d.city);setTripDates(d.dates);setTripTitle(d.title);setProject(d.project);setPurpose(d.purpose);setOfficeTime(d.officeTime);setMode('manual');setManualSelection(pending.selection);setBaseline(pending.baseline);setReturnTo(null);setScreen('edit');return}const saved=savedEdits.current.get(index);if(saved){const d=saved.draft;setEditingTrip(true);setResubmitted(true);setLastChangeEvent(saved.event);setTripCity(d.city);setTripDates(d.dates);setTripTitle(d.title);setProject(d.project);setPurpose(d.purpose);setOfficeTime(d.officeTime);setMode('manual');setManualSelection(saved.selection);setBaseline(d);setReturnTo(null);setScreen('edit');return}
   const second=index===1,city=second?'Екатеринбург':'Казань',name=second?'Встреча с партнерами':'Командировка в Казань',dates=second?'2 дек 2026 – 4 дек 2026':'8 дек 2026 – 11 дек 2026',projectName=second?'Партнерская программа':'Развитие корпоративного портала',goal=second?'Обсуждение условий сотрудничества':'Встреча с командой разработки';
-  setEditingTrip(true);setResubmitted(false);setLimitReason('');setTripCity(city);setTripDates(dates);setTripTitle(name);setProject(projectName);setPurpose(goal);setOfficeTime('11:00');setMode('manual');setManualSelection({flight:0,hotel:0,room:0,flightOverride:null,skipFlight:false,skipHotel:false});setBaseline({flight:0,hotel:0,room:0,skipFlight:false,skipHotel:false,city,dates,project:projectName,purpose:goal,title:name,officeTime:'11:00'});setReturnTo(null);setScreen('edit');
+  setEditingTrip(true);setResubmitted(false);setLimitReason('');setTripCity(city);setTripDates(dates);setTripTitle(name);setProject(projectName);setPurpose(goal);setOfficeTime('11:00');setMode('manual');setManualSelection({flight:0,hotel:0,room:0,flightOverride:null,skipFlight:false,skipHotel:false});setBaseline({flight:0,hotel:0,room:0,skipFlight:false,skipHotel:false,city,dates,project:projectName,purpose:goal,title:name,officeTime:'11:00',needsFlightReplacement:unavailable&&index===0});setReturnTo(null);setScreen('edit');
+ }
+ function chooseFlight(i){
+  const replacement=initialFlow==='unavailable'&&editingIndex===0;
+  const selection={...manualSelection,flight:i,flightOverride:null,skipFlight:false};
+  const draft={...currentDraft,flight:i,skipFlight:false,needsFlightReplacement:replacement?false:currentDraft.needsFlightReplacement};
+  if(editingTrip)pendingEdits.current.set(editingIndex,{draft,selection,baseline});
+  if(replacement){setUnavailable(false);setUnread(false);setNoticeOpen(false);setResubmitted(false)}
+  if(editingTrip&&i!==manualSelection.flight)setResubmitted(false);
+  setManualSelection(selection);setScreen(returnTo);setReturnTo(null);
  }
  function newTrip(){setEditingTrip(false);setResubmitted(false);setScreen(null);setReturnTo(null);setMode('auto');setTripTitle('Новая командировка');setTripCity('Казань');setTripDates('8 – 11 дек');setManualSelection({flight:null,hotel:null,room:null,flightOverride:null,skipFlight:false,skipHotel:false})}
- function saveSubmission(){setLastChangeEvent(changedEvent);setResubmitted(true);setBaseline(currentDraft);savedEdits.current.set(editingIndex,{draft:currentDraft,selection:manualSelection,event:changedEvent});setPopup('submitted')}
+ function saveSubmission(){pendingEdits.current.delete(editingIndex);setLastChangeEvent(changedEvent);setResubmitted(true);setBaseline(currentDraft);savedEdits.current.set(editingIndex,{draft:currentDraft,selection:manualSelection,event:changedEvent});setPopup('submitted')}
  function submitEdit(){if(!editChanged)return;if(!trip.skipFlight&&trip.flight.overLimit){setPopup('limit');return}saveSubmission()}
  function next(){
   if(!tripCity.trim()||!tripDates.trim()){setValidation('Заполните город и даты поездки');return}
@@ -237,7 +249,8 @@ export default function TripScreen({initialFlow='ticket'}) {
  function closePopup(){if(popup==='submitted')setScreen('trip');setPopup(null)}
 
   return (
-    <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] size-full" data-node-id="350:5716" data-name="1" onClickCapture={e=>{if((e.target as HTMLElement).closest('[data-nav-trips]')){setPopup(null);setScreen('list');setReturnTo(null)}}}>
+    <NotificationContext.Provider value={{open:noticeOpen,unread,hasIssue:unavailable,onToggle:()=>setNoticeOpen(v=>!v),onRead:()=>{setUnread(false);setNoticeOpen(false)},onClose:()=>setNoticeOpen(false),onReplace:()=>{openEdit(0);setUnread(false);setNoticeOpen(false);setReturnTo('edit');setScreen('flight')}}}>
+    <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] size-full" data-node-id="350:5716" data-name="1" onClickCapture={e=>{if((e.target as HTMLElement).closest('[data-nav-trips]')){setPopup(null);setNoticeOpen(false);setScreen('list');setReturnTo(null)}}}>
     <div inert={screen!==null} style={{display:"contents",visibility:screen?'hidden':'visible'}}>
       <div className="-translate-y-1/2 absolute bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.12)] flex flex-col h-[844px] items-start justify-between left-[28px] px-[16px] py-[20px] rounded-[28px] top-1/2 w-[80px]" data-node-id="350:5717" data-name="Side bar">
         <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full" data-node-id="350:5718" data-name="Side bar">
@@ -280,21 +293,7 @@ export default function TripScreen({initialFlow='ticket'}) {
           </div>
           <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="350:5760">{tripTitle}</p>
         </div>
-        <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="350:5761" data-name="Profile">
-          <div className="[word-break:break-word] content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] gap-[4px] items-end leading-none not-italic relative shrink-0 text-[16px] w-[76px]" data-node-id="350:5762">
-            <p className="relative shrink-0 text-[#333] text-right w-full" data-node-id="350:5763">{` Антон А.`}</p>
-            <p className="relative shrink-0 text-[#79818c] w-full" data-node-id="350:5764">
-              Дизайнер
-            </p>
-          </div>
-          <div className="bg-[#f2f4f7] content-stretch flex items-start relative rounded-[12px] shrink-0 size-[46px]" data-node-id="350:5765" data-name="Avatar">
-            <div className="overflow-clip relative rounded-[12px] shrink-0 size-[46px]" data-node-id="350:5766" data-name="Frame">
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[56.717px] left-[calc(50%+6.6px)] top-[calc(50%+10.36px)] w-[43.196px]" data-node-id="350:5767" data-name="Group">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProfileActions/>
       </div>
       <div className="absolute bg-[#fbfdff] h-[778px] left-[136px] overflow-clip rounded-[28px] shadow-[0px_0px_9px_0px_rgba(147,147,147,0.12)] top-[94px] w-[1276px]"  data-node-id="350:5771">
         <div className="absolute flex h-[497.501px] items-center justify-center left-[-887px] top-[597px] w-[1714.873px]" data-node-id="350:5772">
@@ -770,14 +769,15 @@ export default function TripScreen({initialFlow='ticket'}) {
         <div className="manual-mode-content" hidden={mode!=='manual'}><ManualBooking onOpen={kind=>{setValidation('');setScreen(kind)}} selection={manualSelection} hotels={hotelOptions} city={tripCity} dates={tripDates} onCityChange={setTripCity} onDatesChange={setTripDates} onSelection={(kind,index)=>setManualSelection(s=>({...s,[kind]:index}))} onSkipChange={(kind,checked)=>setManualSelection(s=>({...s,[kind==='flight'?'skipFlight':'skipHotel']:checked}))}/></div>
       </div>
     </div>
-      {screen==='list'&&<TripList onEdit={openEdit} onNew={newTrip}/>}
-      {screen==='edit'&&<TripDetails trip={trip} editing changed={editChanged} history={history} onEdit={edit} onSubmit={submitEdit} onHistory={()=>setPopup('history')} onDocument={setPopup}/>}
+      {screen==='list'&&<TripList requiresChanges={unavailable} onEdit={openEdit} onNew={newTrip}/>}
+      {screen==='edit'&&<TripDetails trip={trip} editing changed={editChanged} flightUnavailable={unavailable&&editingIndex===0} history={history} onEdit={edit} onSubmit={submitEdit} onHistory={()=>setPopup('history')} onDocument={setPopup}/>}
       {screen==='variants'&&<AllVariants tripTitle={editingTrip?'Редактирование поездки':tripTitle} city={tripCity} dates={tripDates} onClose={()=>setScreen(null)} onChoose={i=>{setHotel([0,2,1,1][i]);setSelectedBundle(i);setScreen(null)}}/>}
-      {screen==='flight'&&<FlightSearch tripTitle={editingTrip?'Редактирование поездки':tripTitle} city={tripCity} dates={tripDates} onClose={()=>{setScreen(returnTo);setReturnTo(null)}} onChoose={i=>{if(editingTrip&&i!==manualSelection.flight)setResubmitted(false);setManualSelection(s=>({...s,flight:i,flightOverride:null,skipFlight:false}));setScreen(returnTo);setReturnTo(null)}}/>}
+      {screen==='flight'&&<FlightSearch tripTitle={editingTrip?'Редактирование поездки':tripTitle} city={tripCity} dates={tripDates} onClose={()=>{setScreen(returnTo);setReturnTo(null)}} onChoose={chooseFlight}/>}
       {screen==='hotel'&&<HotelSearch tripTitle={tripTitle} city={tripCity} dates={tripDates} officeTime={officeTime} onClose={()=>{setScreen(returnTo);setReturnTo(null)}} onChoose={(i,room)=>{if(editingTrip&&(i!==manualSelection.hotel||room!==manualSelection.room))setResubmitted(false);setManualSelection(s=>({...s,hotel:i,room,skipHotel:false}));setScreen(returnTo);setReturnTo(null)}}/>}
 
       {screen==='review'&&<TripReview trip={trip} onEdit={edit} onSubmit={()=>setPopup('submitted')}/>}
       {screen==='trip'&&<TripDetails trip={trip} history={editingTrip?history:undefined} onEdit={edit} onHistory={()=>setPopup('history')} onDocument={setPopup}/>}
+      <NotificationPopover/>
       {popup&&<Modal variant={popup==='limit'?'limit':'default'} title={popup==='limit'?'Лимит превышен':popup==='submitted'?'Заявка отправлена':popup==='history'?'История командировки':popup==='flight'?'Авиабилеты':popup==='hotel'?'Подтверждение проживания':'Приказ о командировке'} onClose={closePopup} centered={popup==='submitted'}>
        {popup==='limit'?<form onSubmit={e=>{e.preventDefault();if(!limitReason.trim())return;saveSubmission()}}><p>Стоимость перелета превышает установленный лимит</p><textarea className="limit-reason" aria-label="Укажите причину превышения лимита" placeholder="Укажите причину превышения лимита" value={limitReason} onChange={e=>setLimitReason(e.target.value)} required maxLength={1000}/><button type="submit" className="flow-primary" disabled={!limitReason.trim()}>Продолжить</button></form>:popup==='submitted'?<><div className="flow-success">✓</div><p>Командировка в {tripCity} отправлена на согласование руководителю.</p><p>Статус заявки и документы будут доступны на странице поездки.</p><button className="flow-primary" onClick={closePopup}>Открыть командировку</button></>:popup==='history'?<ol className="flow-history">{(editingTrip?[...history,...(editChanged||resubmitted?[["Командировка согласована","Вчера, 14:33 · Большой Босс"],["Заявка отправлена на согласование","Вчера, 12:08 · Антон А."]]:[]),["Выбраны перелёт и проживание","Вчера, 12:05 · Антон А."],["Создан черновик командировки","Вчера, 12:00 · Антон А."]]:[
         ['Командировка согласована','Вчера, 14:33 · Большой Босс'],
@@ -789,5 +789,6 @@ export default function TripScreen({initialFlow='ticket'}) {
       </Modal>}
 
     </div>
+    </NotificationContext.Provider>
   );
 }

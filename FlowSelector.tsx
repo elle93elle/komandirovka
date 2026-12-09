@@ -1,5 +1,5 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
-const flows=[{value:'ticket',label:'Покупка билета'},{value:'edit',label:'Редактирование поездки'}];
+const flows=[{value:'ticket',label:'Покупка билета'},{value:'edit',label:'Редактирование поездки'},{value:'unavailable',label:'Рейс недоступен'}];
 export default function FlowSelector({value,onChange}){
  const [open,setOpen]=useState(false),[active,setActive]=useState(0),root=useRef<HTMLElement>(null),trigger=useRef<HTMLButtonElement>(null),options=useRef<Array<HTMLButtonElement|null>>([]),id=useId();
  useEffect(()=>{if(!open)return;options.current[active]?.focus({preventScroll:true})},[open,active]);

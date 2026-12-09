@@ -1,3 +1,4 @@
+import {ProfileActions} from "./Notifications";
 import React,{useState,useEffect,useRef} from "react";
 import DesignScrollbar from "./DesignScrollbar";
 import Modal from "./Modal";
@@ -13,7 +14,7 @@ const imgBasilSettingsSolid = `${assetPathPrefix}/31c55.svg`;
 const imgFrame = `${assetPathPrefix}/df170.svg`;
 const imgGroup1 = `${assetPathPrefix}/80c7a.svg`;
 
-export default function TripList({onEdit,onNew}) {
+export default function TripList({onEdit,onNew,requiresChanges=false}) {
   const [drafts,setDrafts]=useState(false),[contact,setContact]=useState(false);
   const list=useRef<HTMLDivElement>(null);
   useEffect(()=>{const el=list.current!;const update=()=>{el.style.setProperty('--fade-top',el.scrollTop>1?'24px':'0px');el.style.setProperty('--fade-bottom',el.scrollTop+el.clientHeight<el.scrollHeight-1?'24px':'0px')};update();el.addEventListener('scroll',update);const observer=new ResizeObserver(update);observer.observe(el);for(const child of el.children)observer.observe(child);return()=>{el.removeEventListener('scroll',update);observer.disconnect()}},[drafts]);
@@ -90,10 +91,8 @@ export default function TripList({onEdit,onNew}) {
                 <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#79818c] text-[14px] uppercase whitespace-nowrap" data-node-id="377:24565">
                   ID 8926d79d
                 </p>
-                <div className="bg-[#def4e3] content-stretch flex items-center justify-center px-[10px] py-[6px] relative rounded-[100px] shrink-0" data-node-id="377:24566">
-                  <p className="[word-break:break-word] font-['Neue_Haas_Unica:Medium'] leading-[1.2] not-italic relative shrink-0 text-[#0c8d26] text-[14px] whitespace-nowrap" data-node-id="377:24567">
-                    Согласована
-                  </p>
+                <div className="bg-[#def4e3] content-stretch flex items-center justify-center px-[10px] py-[6px] relative rounded-[100px] shrink-0" style={{background:requiresChanges?'#ffd9cc':undefined}} data-node-id="377:24566">
+                  <p className="[word-break:break-word] font-['Neue_Haas_Unica:Medium'] leading-[1.2] not-italic relative shrink-0 text-[#0c8d26] text-[14px] whitespace-nowrap" style={{color:requiresChanges?'#db5454':undefined}} data-node-id="377:24567">{requiresChanges?'Требует изменения':'Согласована'}</p>
                 </div>
               </div>
             </div>
@@ -353,21 +352,7 @@ export default function TripList({onEdit,onNew}) {
         <p className="[word-break:break-word] font-['Tinkoff_Sans:Medium'] leading-[normal] not-italic relative shrink-0 text-[#333] text-[28px] whitespace-nowrap" data-node-id="377:24664">
           Мои командировки
         </p>
-        <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="377:24665" data-name="Profile">
-          <div className="[word-break:break-word] content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] gap-[4px] items-end leading-none not-italic relative shrink-0 text-[16px] w-[76px]" data-node-id="377:24666">
-            <p className="relative shrink-0 text-[#333] text-right w-full" data-node-id="377:24667">{` Антон А.`}</p>
-            <p className="relative shrink-0 text-[#79818c] w-full" data-node-id="377:24668">
-              Дизайнер
-            </p>
-          </div>
-          <div className="bg-[#f2f4f7] content-stretch flex items-start relative rounded-[12px] shrink-0 size-[46px]" data-node-id="377:24669" data-name="Avatar">
-            <div className="overflow-clip relative rounded-[12px] shrink-0 size-[46px]" data-node-id="377:24670" data-name="Frame">
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[56.717px] left-[calc(50%+6.6px)] top-[calc(50%+10.36px)] w-[43.196px]" data-node-id="377:24671" data-name="Group">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProfileActions/>
       </div>
     <DesignScrollbar target={'[data-node-id="377:24557"]'} style={{right:16,top:170}} height={702}/>{contact&&<Modal title="Руководитель команды" onClose={()=>setContact(false)}><p>Большой Босс согласует командировку и изменения поездки.</p><button className="flow-primary" onClick={()=>setContact(false)}>Понятно</button></Modal>}
     </div>

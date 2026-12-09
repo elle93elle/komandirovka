@@ -1,3 +1,4 @@
+import {ProfileActions} from "./Notifications";
 import React,{useState,useEffect,useRef} from "react";
 import "./Flow.css";
 import DesignScrollbar from "./DesignScrollbar";
@@ -855,21 +856,7 @@ export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
             {tripTitle}
           </p>
         </div>
-        <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:20389" data-name="Profile">
-          <div className="[word-break:break-word] content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] gap-[4px] items-end leading-none not-italic relative shrink-0 text-[16px] w-[76px]" data-node-id="374:20390">
-            <p className="relative shrink-0 text-[#333] text-right w-full" data-node-id="374:20391">{` Антон А.`}</p>
-            <p className="relative shrink-0 text-[#79818c] w-full" data-node-id="374:20392">
-              Дизайнер
-            </p>
-          </div>
-          <div className="bg-[#f2f4f7] content-stretch flex items-start relative rounded-[12px] shrink-0 size-[46px]" data-node-id="374:20393" data-name="Avatar">
-            <div className="overflow-clip relative rounded-[12px] shrink-0 size-[46px]" data-node-id="374:20394" data-name="Frame">
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[56.717px] left-[calc(50%+6.6px)] top-[calc(50%+10.36px)] w-[43.196px]" data-node-id="374:20395" data-name="Group">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProfileActions/>
       </div>
     </div>
   );
