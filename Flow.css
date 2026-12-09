@@ -91,3 +91,4 @@
 .long-flow [data-name="Content"]>div::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .long-flow [data-name="Content"]>div>div{filter:none;box-shadow:0 0 9px rgba(147,147,147,.22)}
 .flow-frame-4 [data-name="Flights list"]{padding-top:12px;margin-top:-12px}
+.flow-frame-9 [data-node-id="374:21893"]{border-radius:24px}
