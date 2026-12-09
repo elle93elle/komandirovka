@@ -238,7 +238,7 @@ export default function TripScreen({initialFlow='ticket'}) {
   if(editingTrip&&i!==manualSelection.flight)setResubmitted(false);
   setManualSelection(selection);setScreen(returnTo);setReturnTo(null);
  }
- function newTrip(){setEditingTrip(false);setResubmitted(false);setScreen(null);setReturnTo(null);setMode('auto');setTripTitle('Новая командировка');setTripCity('Казань');setTripDates('8 – 11 дек');setManualSelection({flight:null,hotel:null,room:null,flightOverride:null,skipFlight:false,skipHotel:false})}
+ function newTrip(){setEditingTrip(false);setResubmitted(false);setScreen(null);setReturnTo(null);setMode('auto');setTripTitle('Новая командировка');setTripCity('Казань');setTripDates('8 – 11 дек');setOfficeTime('11:00');setProject('Развитие корпоративного портала');setManualSelection({flight:null,hotel:null,room:null,flightOverride:null,skipFlight:false,skipHotel:false})}
  function saveSubmission(){pendingEdits.current.delete(editingIndex);setLastChangeEvent(changedEvent);setResubmitted(true);setBaseline(currentDraft);savedEdits.current.set(editingIndex,{draft:currentDraft,selection:manualSelection,event:changedEvent});setPopup('submitted')}
  function submitEdit(){if(!editChanged)return;if(!trip.skipFlight&&trip.flight.overLimit){setPopup('limit');return}saveSubmission()}
  function next(){
@@ -701,7 +701,7 @@ export default function TripScreen({initialFlow='ticket'}) {
                     <p className="min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="350:5972">
                       Даты
                     </p>
-                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5973" aria-label="Даты" value={tripDates} onChange={e=>setTripDates(e.target.value)}/>
+                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5973" aria-label="Даты" readOnly={!editingTrip} tabIndex={editingTrip?0:-1} value={tripDates} onChange={e=>setTripDates(e.target.value)}/>
                   </div>
                   <div className="relative shrink-0 size-[24px]" data-node-id="350:5974" data-name="Frame">
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame3} />
@@ -714,7 +714,7 @@ export default function TripScreen({initialFlow='ticket'}) {
                     <p className="min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="350:5979">
                       В офис к
                     </p>
-                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5980" aria-label="В офис к" value={officeTime} onChange={e=>setOfficeTime(e.target.value)}/>
+                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5980" aria-label="В офис к" readOnly={!editingTrip} tabIndex={editingTrip?0:-1} value={officeTime} onChange={e=>setOfficeTime(e.target.value)}/>
                   </div>
                   <div className="relative shrink-0 size-[24px]" data-node-id="350:5981" data-name="ci:clock">
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgCiClock} />
@@ -728,7 +728,7 @@ export default function TripScreen({initialFlow='ticket'}) {
                   <p className="min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="350:5986">
                     Проект
                   </p>
-                  <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5987" aria-label="Проект" value={project} onChange={e=>setProject(e.target.value)}/>
+                  <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5987" aria-label="Проект" readOnly={!editingTrip} tabIndex={editingTrip?0:-1} value={project} onChange={e=>setProject(e.target.value)}/>
                 </div>
                 <div className="relative shrink-0 size-[24px]" data-node-id="350:5988">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame36} />
