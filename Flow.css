@@ -113,3 +113,15 @@
 .flow-frame-10 [data-node-id="377:24582"],.flow-frame-10 [data-node-id="377:24617"]{background:transparent;padding:0}
 
 .flow-frame-10 [data-node-id="377:24557"]{mask-image:linear-gradient(to bottom,transparent,#000 var(--fade-top,0px),#000 calc(100% - var(--fade-bottom,0px)),transparent)}
+
+.flight-change-details{display:grid;gap:14px;margin-top:20px}
+.flight-change-card{display:flex;align-items:flex-start;gap:16px;padding:20px;border-radius:22px;background:#f7f8fa}
+.flight-change-after{background:#f2f6ff}
+.flight-change-label{flex:none;padding:6px 10px;border-radius:20px;background:#e6e7e9;color:#79818c;font-size:16px;line-height:22px}
+.flight-change-after .flight-change-label{background:#dce9ff;color:#4288ff}
+.flight-change-routes{display:grid;gap:18px;min-width:0;padding-top:3px}
+.flight-change-route{display:flex;align-items:flex-start;gap:10px}
+.flight-change-route svg{flex:none;width:21px;height:21px;margin-top:2px;color:#8e9498;transform:rotate(90deg)}
+.flight-change-route svg.flight-change-return{transform:rotate(-90deg)}
+.flight-change-route strong{display:block;font-size:18px;line-height:24px;font-weight:500}
+.flight-change-route span{display:block;color:#79818c;font-size:16px;line-height:23px;margin-top:2px}

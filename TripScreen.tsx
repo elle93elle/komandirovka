@@ -1,3 +1,4 @@
+import FlightChangeDetails from './FlightChangeDetails';
 import {NotificationContext,NotificationPopover} from "./Notifications";
 import {ProfileActions} from "./Notifications";
 import TripList from './TripList';
@@ -170,6 +171,7 @@ export default function TripScreen({initialFlow='ticket'}) {
  const [returnTo,setReturnTo]=useState<'review'|'trip'|'edit'|null>(null);
  const [unavailable,setUnavailable]=useState(initialFlow==='unavailable'),[unread,setUnread]=useState(initialFlow==='unavailable'),[noticeOpen,setNoticeOpen]=useState(false);
  const savedEdits=useRef(new Map()),pendingEdits=useRef(new Map());
+ const flightChanges=useRef(new Map());
  const [editingIndex,setEditingIndex]=useState(0),[lastChangeEvent,setLastChangeEvent]=useState('Изменен перелет');
  const [editingTrip,setEditingTrip]=useState(false),[baseline,setBaseline]=useState<any>(null),[resubmitted,setResubmitted]=useState(false),[limitReason,setLimitReason]=useState('');
  const [validation,setValidation]=useState('');
@@ -226,7 +228,12 @@ export default function TripScreen({initialFlow='ticket'}) {
   const replacement=initialFlow==='unavailable'&&editingIndex===0;
   const selection={...manualSelection,flight:i,flightOverride:null,skipFlight:false};
   const draft={...currentDraft,flight:i,skipFlight:false,needsFlightReplacement:replacement?false:currentDraft.needsFlightReplacement};
-  if(editingTrip)pendingEdits.current.set(editingIndex,{draft,selection,baseline});
+  if(editingTrip){
+   const previous=flightChanges.current.get(editingIndex);
+   const before=!resubmitted&&pendingEdits.current.has(editingIndex)&&previous?previous.before:{flight:{...pickedFlight},city:tripCity,dates:tripDates};
+   flightChanges.current.set(editingIndex,{before,after:{flight:{...flightOptions[i]},city:tripCity,dates:tripDates}});
+   pendingEdits.current.set(editingIndex,{draft,selection,baseline});
+  }
   if(replacement){setUnavailable(false);setUnread(false);setNoticeOpen(false);setResubmitted(false)}
   if(editingTrip&&i!==manualSelection.flight)setResubmitted(false);
   setManualSelection(selection);setScreen(returnTo);setReturnTo(null);
@@ -785,7 +792,7 @@ export default function TripScreen({initialFlow='ticket'}) {
         ['Выбраны перелёт и проживание','Вчера, 12:05 · Антон А.'],
         ['Обновлены даты поездки','Вчера, 12:02 · Антон А.'],
         ['Создан черновик командировки','Вчера, 12:00 · Антон А.']
-       ]).map(([event,date])=><li key={event}><strong>{event}</strong><time>{date}</time></li>)}</ol>:<div className="flow-document"><h3>{trip.title}</h3><dl><dt>Сотрудник</dt><dd>Антон А.</dd><dt>Номер заявки</dt><dd>{trip.id}</dd><dt>Даты</dt><dd>{trip.dates}</dd>{popup==='flight'?<><dt>Туда</dt><dd>{trip.flight.departure} Москва → {trip.flight.arrival} {trip.city}</dd><dt>Обратно</dt><dd>{trip.flight.returnDeparture} {trip.city} → {trip.flight.returnArrival} Москва</dd><dt>Багаж</dt><dd>{trip.flight.baggage}</dd></>:popup==='hotel'?<><dt>Отель</dt><dd>{trip.hotel.name}</dd><dt>Адрес</dt><dd>{trip.hotel.address}</dd><dt>Номер</dt><dd>{trip.room.summary}</dd><dt>Питание</dt><dd>Завтрак включён</dd><dt>Заезд / выезд</dt><dd>С 14:00 / до 12:00</dd></>:<><dt>Город</dt><dd>{trip.city}</dd><dt>Проект</dt><dd>{trip.project}</dd><dt>Цель</dt><dd>{trip.purpose}</dd><dt>Согласовал</dt><dd>Большой Босс</dd></>}</dl><button className="flow-primary" onClick={e=>{const content=e.currentTarget.closest('.flow-document')?.innerText??'';const blob=new Blob(['\ufeff'+content.replace('Скачать','')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=popup+'-'+trip.id+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>Скачать</button></div>}
+       ]).map(([event,date])=><li key={event}><strong>{event}</strong><time>{date}</time>{event==='Изменен перелет'&&flightChanges.current.has(editingIndex)&&<FlightChangeDetails change={flightChanges.current.get(editingIndex)}/>}</li>)}</ol>:<div className="flow-document"><h3>{trip.title}</h3><dl><dt>Сотрудник</dt><dd>Антон А.</dd><dt>Номер заявки</dt><dd>{trip.id}</dd><dt>Даты</dt><dd>{trip.dates}</dd>{popup==='flight'?<><dt>Туда</dt><dd>{trip.flight.departure} Москва → {trip.flight.arrival} {trip.city}</dd><dt>Обратно</dt><dd>{trip.flight.returnDeparture} {trip.city} → {trip.flight.returnArrival} Москва</dd><dt>Багаж</dt><dd>{trip.flight.baggage}</dd></>:popup==='hotel'?<><dt>Отель</dt><dd>{trip.hotel.name}</dd><dt>Адрес</dt><dd>{trip.hotel.address}</dd><dt>Номер</dt><dd>{trip.room.summary}</dd><dt>Питание</dt><dd>Завтрак включён</dd><dt>Заезд / выезд</dt><dd>С 14:00 / до 12:00</dd></>:<><dt>Город</dt><dd>{trip.city}</dd><dt>Проект</dt><dd>{trip.project}</dd><dt>Цель</dt><dd>{trip.purpose}</dd><dt>Согласовал</dt><dd>Большой Босс</dd></>}</dl><button className="flow-primary" onClick={e=>{const content=e.currentTarget.closest('.flow-document')?.innerText??'';const blob=new Blob(['\ufeff'+content.replace('Скачать','')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=popup+'-'+trip.id+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>Скачать</button></div>}
       </Modal>}
 
     </div>
