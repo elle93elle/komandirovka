@@ -1,3 +1,4 @@
+import FlowSelector from './FlowSelector';
 import React, {useEffect,useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import TripScreen from './TripScreen';
@@ -14,6 +15,6 @@ function App(){
   if(screen.current){setScale(screen.current.clientWidth/1440);observer.observe(screen.current)}
   return ()=>observer.disconnect();
  },[open]);
- return <main className="start-page"><div ref={landing} className="landing-scene" inert={open}><LandingScene onOpen={()=>setOpen(true)}/></div>{open&&<div className="prototype-overlay" role="dialog" aria-modal="true" aria-label="Прототип сервиса командировок" onClick={()=>setOpen(false)}><div className="prototype-stage" onClick={e=>e.stopPropagation()}><button ref={closeButton} className="prototype-close" aria-label="Закрыть прототип" onClick={()=>setOpen(false)}>×</button><aside className="prototype-flow"><label htmlFor="prototype-flow-select">Flow</label><select id="prototype-flow-select" value={flow} onChange={e=>setFlow(e.target.value)}><option value="ticket">Покупка билета</option><option value="edit">Редактирование поездки</option></select></aside><div className="tablet" aria-label="Макет планшета"><span className="camera"/><div ref={screen} className="tablet-screen"><div className="design-canvas" style={{transform:`scale(${scale})`}}><TripScreen key={flow} initialFlow={flow}/></div></div></div></div></div>}</main>;
+ return <main className="start-page"><div ref={landing} className="landing-scene" inert={open}><LandingScene onOpen={()=>setOpen(true)}/></div>{open&&<div className="prototype-overlay" role="dialog" aria-modal="true" aria-label="Прототип сервиса командировок" onClick={()=>setOpen(false)}><div className="prototype-stage" onClick={e=>e.stopPropagation()}><button ref={closeButton} className="prototype-close" aria-label="Закрыть прототип" onClick={()=>setOpen(false)}>×</button><FlowSelector value={flow} onChange={setFlow}/><div className="tablet" aria-label="Макет планшета"><span className="camera"/><div ref={screen} className="tablet-screen"><div className="design-canvas" style={{transform:`scale(${scale})`}}><TripScreen key={flow} initialFlow={flow}/></div></div></div></div></div>}</main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

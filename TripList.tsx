@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState,useEffect,useRef} from "react";
 import DesignScrollbar from "./DesignScrollbar";
 import Modal from "./Modal";
 import "./Flow.css";
@@ -15,6 +15,8 @@ const imgGroup1 = `${assetPathPrefix}/80c7a.svg`;
 
 export default function TripList({onEdit,onNew}) {
   const [drafts,setDrafts]=useState(false),[contact,setContact]=useState(false);
+  const list=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const el=list.current!;const update=()=>{el.style.setProperty('--fade-top',el.scrollTop>1?'24px':'0px');el.style.setProperty('--fade-bottom',el.scrollTop+el.clientHeight<el.scrollHeight-1?'24px':'0px')};update();el.addEventListener('scroll',update);const observer=new ResizeObserver(update);observer.observe(el);for(const child of el.children)observer.observe(child);return()=>{el.removeEventListener('scroll',update);observer.disconnect()}},[drafts]);
   return (
     <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] size-full search-screen flow-frame-10" data-node-id="377:24510" data-name="10">
       <div className="-translate-y-1/2 absolute bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] flex flex-col h-[844px] items-start justify-between left-[28px] px-[16px] py-[20px] rounded-[28px] top-1/2 w-[80px]" data-node-id="377:24511" data-name="Side bar">
@@ -72,7 +74,7 @@ export default function TripList({onEdit,onNew}) {
           </p>
         </button>
       </div>
-      <div className="absolute content-stretch flex flex-col gap-[20px] h-[730px] items-start left-[108px] overflow-clip pt-[28px] px-[28px] top-[142px] w-[1332px]" style={{overflowY:"auto",scrollbarWidth:"none"}} tabIndex={0} aria-label="Список командировок" data-node-id="377:24557">{drafts&&<div className="empty-drafts"><h2>Черновики</h2><p>У вас пока нет черновиков командировок</p><button className="flow-primary" onClick={onNew}>Новая командировка</button></div>}
+      <div className="absolute content-stretch flex flex-col gap-[20px] h-[730px] items-start left-[108px] overflow-clip pt-[28px] px-[28px] top-[142px] w-[1332px]" style={{overflowY:"auto",scrollbarWidth:"none"}} tabIndex={0} ref={list} aria-label="Список командировок" data-node-id="377:24557">{drafts&&<div className="empty-drafts"><h2>Черновики</h2><p>У вас пока нет черновиков командировок</p><button className="flow-primary" onClick={onNew}>Новая командировка</button></div>}
         {!drafts&&(<div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="377:24558" data-name="Trip">
           <div className="bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] flex flex-col gap-[20px] items-start p-[36px] relative rounded-[28px] shrink-0 w-[865px]" data-node-id="377:24559">
             <div className="content-stretch flex items-start justify-between relative shrink-0 w-full" data-node-id="377:24560">

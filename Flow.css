@@ -111,3 +111,5 @@
 .flow-resubmitted [data-node-id="374:21905"]{height:46px}
 .flow-resubmitted [data-node-id="374:21895"]{top:202px}
 .flow-frame-10 [data-node-id="377:24582"],.flow-frame-10 [data-node-id="377:24617"]{background:transparent;padding:0}
+
+.flow-frame-10 [data-node-id="377:24557"]{mask-image:linear-gradient(to bottom,transparent,#000 var(--fade-top,0px),#000 calc(100% - var(--fade-bottom,0px)),transparent)}
