@@ -24,7 +24,7 @@ const imgFrame3 = `${assetPathPrefix}/fdb89.svg`;
 const imgEllipse15 = `${assetPathPrefix}/08b53.svg`;
 
 export default function TripReview({trip,onEdit,onSubmit,onHistory,onDocument}) {
-  return (<LongScreen>
+  return (<LongScreen review>
     <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] w-full h-[1061px] flow-frame-8" data-node-id="374:21519" data-name="8">
       <div className="absolute bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] flex flex-col h-[844px] items-start justify-between left-[28px] px-[16px] py-[20px] rounded-[28px] top-[28px] w-[80px]" data-node-id="374:21520" data-name="Side bar">
         <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full" data-node-id="374:21521" data-name="Side bar">

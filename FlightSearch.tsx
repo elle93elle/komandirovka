@@ -664,12 +664,12 @@ export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[28px] items-start min-w-px relative self-stretch" data-node-id="374:20292">
                 <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full" data-node-id="374:20293">
                   <div className="relative shrink-0 size-[40px]" data-node-id="374:20294">
-                    <img style={{opacity:.9}} alt="" className="absolute block inset-0 max-w-none size-full" height="40" src={imgEllipse10} width="40" />
+                    <img style={{opacity:.9}} alt="" className="absolute block inset-0 max-w-none size-full" height="40" src="./assets/flow/4/0e08c.png" width="40" />
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] gap-[24px] items-end min-w-px relative" data-node-id="374:20295" data-name="Flight info">
                     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-start not-italic relative shrink-0 w-[60px]" data-node-id="374:20296">
                       <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[20px] tracking-[-0.4px] w-full" data-node-id="374:20297">
-                        06:55
+                        07:30
                       </p>
                       <div className="content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] items-start leading-[1.1] relative shrink-0 text-[#79818c] text-[12px] w-full" data-node-id="374:20298" data-name="Departure">
                         <p className="relative shrink-0 w-full" data-node-id="374:20299">
@@ -707,7 +707,7 @@ export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center not-italic relative shrink-0 text-right w-[60px]" data-node-id="374:20311">
                       <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[20px] tracking-[-0.4px] w-full" data-node-id="374:20312">
-                        08:35
+                        09:10
                       </p>
                       <div className="content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] items-end leading-[1.1] relative shrink-0 text-[#79818c] text-[12px] w-full" data-node-id="374:20313" data-name="Arrival">
                         <p className="relative shrink-0 w-full" data-node-id="374:20314">

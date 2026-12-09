@@ -1,7 +1,7 @@
 import React,{useEffect,useId,useRef} from 'react';
 import './Flow.css';
 
-export default function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:React.ReactNode}){
+export default function Modal({title,onClose,children,centered=false}:{centered?:boolean;title:string;onClose:()=>void;children:React.ReactNode}){
  const ref=useRef<HTMLElement>(null),id=useId(),close=useRef(onClose);
  close.current=onClose;
  useEffect(()=>{
@@ -25,5 +25,5 @@ export default function Modal({title,onClose,children}:{title:string;onClose:()=
   window.addEventListener('keydown',handle);
   return()=>{window.removeEventListener('keydown',handle);backgrounds.forEach(([element,inert])=>element.inert=inert);if(previous?.isConnected)previous.focus()};
  },[]);
- return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className="flow-modal" role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>×</button><h2 id={id}>{title}</h2>{children}</section></div>;
+ return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className={`flow-modal ${centered?'flow-modal-centered':''}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>×</button><h2 id={id}>{title}</h2>{children}</section></div>;
 }

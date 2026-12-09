@@ -19,7 +19,7 @@ const machineBody = "./assets/machine-body.png";
 const machineLeverUp = "./assets/lever-up.png";
 const machineLeverDown = "./assets/lever-down.png";
 const imgRectangle73 = `${assetPathPrefix}/2362f.png`;
-const imgRectangle74 = `${assetPathPrefix}/1b6d9.png`;
+const imgRectangle74 = "./assets/flow/5/3ec96.png";
 const imgEllipse8 = `${assetPathPrefix}/5973f.png`;
 const imgEllipse9 = `${assetPathPrefix}/99252.png`;
 const imgEllipse10 = `${assetPathPrefix}/c4b8e.png`;
@@ -761,14 +761,14 @@ export default function TripScreen() {
 
       {screen==='review'&&<TripReview trip={trip} onEdit={edit} onSubmit={()=>setPopup('submitted')}/>}
       {screen==='trip'&&<TripDetails trip={trip} onEdit={edit} onHistory={()=>setPopup('history')} onDocument={setPopup}/>}
-      {popup&&<Modal title={popup==='submitted'?'Заявка отправлена':popup==='history'?'История командировки':popup==='flight'?'Авиабилеты':popup==='hotel'?'Подтверждение проживания':'Приказ о командировке'} onClose={closePopup}>
+      {popup&&<Modal title={popup==='submitted'?'Заявка отправлена':popup==='history'?'История командировки':popup==='flight'?'Авиабилеты':popup==='hotel'?'Подтверждение проживания':'Приказ о командировке'} onClose={closePopup} centered={popup==='submitted'}>
        {popup==='submitted'?<><div className="flow-success">✓</div><p>Командировка в {tripCity} отправлена на согласование руководителю.</p><p>Статус заявки и документы будут доступны на странице поездки.</p><button className="flow-primary" onClick={closePopup}>Открыть командировку</button></>:popup==='history'?<ol className="flow-history">{[
         ['Командировка согласована','Вчера, 14:33 · Большой Босс'],
         ['Заявка отправлена на согласование','Вчера, 12:08 · Антон А.'],
         ['Выбраны перелёт и проживание','Вчера, 12:05 · Антон А.'],
         ['Обновлены даты поездки','Вчера, 12:02 · Антон А.'],
         ['Создан черновик командировки','Вчера, 12:00 · Антон А.']
-       ].map(([event,date])=><li key={event}><strong>{event}</strong><time>{date}</time></li>)}</ol>:<div className="flow-document"><h3>{trip.title}</h3><dl><dt>Сотрудник</dt><dd>Антон А.</dd><dt>Номер заявки</dt><dd>{trip.id}</dd><dt>Даты</dt><dd>{trip.dates}</dd>{popup==='flight'?<><dt>Туда</dt><dd>{trip.flight.departure} Москва → {trip.flight.arrival} {trip.city}</dd><dt>Обратно</dt><dd>{trip.flight.returnDeparture} {trip.city} → {trip.flight.returnArrival} Москва</dd><dt>Багаж</dt><dd>{trip.flight.baggage}</dd></>:popup==='hotel'?<><dt>Отель</dt><dd>{trip.hotel.name}</dd><dt>Адрес</dt><dd>{trip.hotel.address}</dd><dt>Номер</dt><dd>{trip.room.summary}</dd><dt>Питание</dt><dd>Завтрак включён</dd><dt>Заезд / выезд</dt><dd>С 14:00 / до 12:00</dd></>:<><dt>Город</dt><dd>{trip.city}</dd><dt>Проект</dt><dd>{trip.project}</dd><dt>Цель</dt><dd>{trip.purpose}</dd><dt>Согласовал</dt><dd>Большой Босс</dd></>}</dl><p>Демонстрационный документ</p></div>}
+       ].map(([event,date])=><li key={event}><strong>{event}</strong><time>{date}</time></li>)}</ol>:<div className="flow-document"><h3>{trip.title}</h3><dl><dt>Сотрудник</dt><dd>Антон А.</dd><dt>Номер заявки</dt><dd>{trip.id}</dd><dt>Даты</dt><dd>{trip.dates}</dd>{popup==='flight'?<><dt>Туда</dt><dd>{trip.flight.departure} Москва → {trip.flight.arrival} {trip.city}</dd><dt>Обратно</dt><dd>{trip.flight.returnDeparture} {trip.city} → {trip.flight.returnArrival} Москва</dd><dt>Багаж</dt><dd>{trip.flight.baggage}</dd></>:popup==='hotel'?<><dt>Отель</dt><dd>{trip.hotel.name}</dd><dt>Адрес</dt><dd>{trip.hotel.address}</dd><dt>Номер</dt><dd>{trip.room.summary}</dd><dt>Питание</dt><dd>Завтрак включён</dd><dt>Заезд / выезд</dt><dd>С 14:00 / до 12:00</dd></>:<><dt>Город</dt><dd>{trip.city}</dd><dt>Проект</dt><dd>{trip.project}</dd><dt>Цель</dt><dd>{trip.purpose}</dd><dt>Согласовал</dt><dd>Большой Босс</dd></>}</dl><p>Демонстрационный документ</p><button className="flow-primary" onClick={e=>{const content=e.currentTarget.closest('.flow-document')?.innerText??'';const blob=new Blob(['\ufeff'+content.replace('Скачать','')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=popup+'-'+trip.id+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>Скачать</button></div>}
       </Modal>}
 
     </div>

@@ -66,3 +66,17 @@
 .flow-frame-5 .designed-map .map-zoom{right:0}
 .flow-frame-9 button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){.flow-modal-backdrop{backdrop-filter:none}}
+
+/* Keep the chrome fixed; each content column owns its scroll range. */
+.long-flow-scroll{overflow:hidden}
+.long-flow [data-name="Content"]{height:778px;padding-bottom:0;overflow:visible}
+.long-flow .flow-frame-8 [data-name="Content"]{height:723px}
+.long-flow [data-name="Content"]>div{max-height:100%;overflow-y:auto;scrollbar-width:none;padding:6px;margin-top:-6px;mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);scroll-padding:18px}
+.long-flow [data-name="Content"]>div:after{content:'';display:block;flex-shrink:0;height:0}
+.flow-frame-2 [style*="overflow"],.flow-frame-4 [data-node-id="374:20088"]{mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 24px),transparent)}
+.flow-modal .flow-modal-close{background:transparent;color:#92979e;border-radius:0;box-shadow:none}
+.flow-modal-centered h2{text-align:center;margin-right:0}
+.flow-modal-centered .flow-success{margin-left:auto;margin-right:auto}
+.flow-modal-centered p{text-align:center}
+
+.long-flow [data-name="Content"]>div{padding:0;margin-top:0;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade-top,0px),#000 calc(100% - var(--fade-bottom,0px)),transparent 100%)}
