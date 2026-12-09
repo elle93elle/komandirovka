@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState,useEffect,useRef} from "react";
 import "./Flow.css";
 import DesignScrollbar from "./DesignScrollbar";
 const assetPathPrefix = "./assets/flow/4";
@@ -37,10 +37,12 @@ function Checkbox({className,state="Active"}:CheckboxProps){return <input type="
 export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
   const [limit,setLimit]=useState(false);
   const [reset,setReset]=useState(0);
+ const flightList=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const el=flightList.current!;const update=()=>{el.style.setProperty('--fade-top',el.scrollTop>1?'20px':'0px');el.style.setProperty('--fade-bottom',el.scrollTop+el.clientHeight<el.scrollHeight-1?'24px':'0px')};update();el.addEventListener('scroll',update);const observer=new ResizeObserver(update);observer.observe(el);for(const child of el.children)observer.observe(child);return()=>{el.removeEventListener('scroll',update);observer.disconnect()}},[limit]);
   return (
     <div className="bg-[#fbfcfd] overflow-clip relative rounded-[32px] size-full search-screen flow-frame-4" data-node-id="374:20004" data-name="4">
       <div className="absolute bg-[#f9f9f9] h-[778px] left-[136px] rounded-[28px] shadow-[0px_0px_9px_0px_rgba(147,147,147,0.22)] top-[94px] w-[1276px]" data-node-id="374:20005" />
-      <DesignScrollbar target={'[data-node-id="374:20088"]'} style={{right:44,top:205}} height={631}/>
+      <DesignScrollbar target={'[data-name="Flights list"]'} style={{right:44,top:205}} height={631}/>
       <div className="absolute content-stretch flex items-start justify-between left-[172px] top-[130px] w-[1204px]" data-node-id="374:20007">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-start not-italic relative shrink-0" data-node-id="374:20008" data-name="Title">
           <p className="font-['Tinkoff_Sans:Medium'] leading-[1.1] relative shrink-0 text-[#333] text-[28px] whitespace-nowrap" data-node-id="374:20009">
@@ -189,7 +191,7 @@ export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start min-w-px relative" style={{height:631,overflowY:"auto",scrollbarWidth:"none"}} tabIndex={0} role="region" aria-label="Список перелётов" data-node-id="374:20088">
+        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start min-w-px relative" style={{height:631,overflowY:"visible",scrollbarWidth:"none"}} tabIndex={0} role="region" aria-label="Список перелётов" data-node-id="374:20088">
           <div className="content-stretch flex h-[19px] items-center justify-between relative shrink-0 w-full" data-node-id="374:20089" data-name="Result">
             <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:20090">
               Найдено {limit?2:4} рейса
@@ -203,7 +205,7 @@ export default function FlightSearch({onClose,onChoose,tripTitle,city,dates}) {
               </div>
             </div>
           </div>
-          <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" data-node-id="374:20095" data-name="Flights list">
+          <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" ref={flightList} tabIndex={0} data-node-id="374:20095" data-name="Flights list">
             <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="374:20096" data-name="Flights in limit">
               <div className="bg-white content-stretch flex gap-[28px] items-start p-[24px] relative rounded-[16px] shrink-0 w-full" data-node-id="374:20097">
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[28px] items-start min-w-px relative self-stretch" data-node-id="374:20098">

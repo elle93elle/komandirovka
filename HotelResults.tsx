@@ -43,7 +43,7 @@ export default function HotelResults({onChoose,dates,officeTime}){
    <span className="hotel-map-marker context-map-marker" style={{left:272,top:383}}><img src="./assets/flow/5/fdb89.svg" alt=""/>2 мин</span>
    <button className="office-map-marker" style={{left:309,top:336}} title={office.address} onClick={()=>{setPan({x:0,y:0});setZoom(1)}}><img src="./assets/flow/5/7ce4c.svg" alt=""/>Офис</button>
   </div>
-  <button className="map-expand" aria-label={mapWide?'Показать карточки':'Развернуть карту'} onClick={()=>{setMapWide(v=>!v);setPan({x:0,y:0})}}><img src="./assets/flow/5/e7584.svg" alt=""/></button>
+  <button className="map-expand" aria-label={mapWide?'Показать карточки':'Развернуть карту'} onClick={()=>{setMapWide(v=>!v);setPan({x:0,y:0})}}><img style={{transform:mapWide?'rotate(180deg)':undefined}} src="./assets/flow/5/e7584.svg" alt=""/></button>
   <div className="map-zoom"><button aria-label="Приблизить карту" disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.25))}><img src="./assets/flow/5/c709b.svg" alt=""/></button><button aria-label="Отдалить карту" disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.25))}><img src="./assets/flow/5/36fc8.svg" alt=""/></button></div>
  </section>
  </div>

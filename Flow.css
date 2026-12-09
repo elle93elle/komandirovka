@@ -80,3 +80,8 @@
 .flow-modal-centered p{text-align:center}
 
 .long-flow [data-name="Content"]>div{padding:0;margin-top:0;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fade-top,0px),#000 calc(100% - var(--fade-bottom,0px)),transparent 100%)}
+
+.flow-frame-4 [data-node-id="374:20088"]{mask-image:none;overflow:visible!important}
+.flow-frame-4 [data-name="Flights list"]{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;mask-image:linear-gradient(to bottom,transparent,#000 var(--fade-top,0px),#000 calc(100% - var(--fade-bottom,0px)),transparent)}
+.flow-frame-5 .designed-map .map-zoom{right:16px}
+.long-flow [data-name="Content"]>div{box-sizing:content-box;padding:12px;margin:-12px;max-height:100%}
