@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" opacity="0.4">
+<path id="Vector" d="M6.66675 8.33398H13.3334V11.6673H6.66675V8.33398Z" fill="url(#paint0_linear_0_54)"/>
+<path id="Vector_2" d="M0.833252 7.50065C0.833252 7.05862 1.00885 6.6347 1.32141 6.32214C1.63397 6.00958 2.05789 5.83398 2.49992 5.83398H3.33325V14.1673H2.49992C2.05789 14.1673 1.63397 13.9917 1.32141 13.6792C1.00885 13.3666 0.833252 12.9427 0.833252 12.5007V7.50065Z" fill="url(#paint1_linear_0_54)"/>
+<path id="Vector_3" d="M19.1667 7.50065C19.1667 7.05862 18.9912 6.6347 18.6786 6.32214C18.366 6.00958 17.9421 5.83398 17.5001 5.83398H16.6667V14.1673H17.5001C17.9421 14.1673 18.366 13.9917 18.6786 13.6792C18.9912 13.3666 19.1667 12.9427 19.1667 12.5007V7.50065Z" fill="url(#paint2_linear_0_54)"/>
+<path id="Vector_4" d="M3.33325 5.83268C3.33325 5.39065 3.50885 4.96673 3.82141 4.65417C4.13397 4.34161 4.55789 4.16602 4.99992 4.16602H6.66659V15.8327H4.99992C4.55789 15.8327 4.13397 15.6571 3.82141 15.3445C3.50885 15.032 3.33325 14.608 3.33325 14.166V5.83268Z" fill="url(#paint3_linear_0_54)"/>
+<path id="Vector_5" d="M16.6666 5.83268C16.6666 5.39065 16.491 4.96673 16.1784 4.65417C15.8659 4.34161 15.4419 4.16602 14.9999 4.16602H13.3333V15.8327H14.9999C15.4419 15.8327 15.8659 15.6571 16.1784 15.3445C16.491 15.032 16.6666 14.608 16.6666 14.166V5.83268Z" fill="url(#paint4_linear_0_54)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_54" x1="6.66675" y1="12.5007" x2="13.3334" y2="8.33398" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.7"/>
+<stop offset="1" stop-opacity="0.4"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_54" x1="1.66659" y1="14.1673" x2="1.66659" y2="5.83398" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_54" x1="18.3334" y1="14.1673" x2="18.3334" y2="5.83398" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_54" x1="4.99992" y1="9.99935" x2="4.99992" y2="4.16602" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.6"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_54" x1="14.9999" y1="9.99935" x2="14.9999" y2="4.16602" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.6"/>
+</linearGradient>
+</defs>
+</svg>

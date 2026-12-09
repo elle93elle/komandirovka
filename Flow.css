@@ -1,0 +1,68 @@
+.flow-frame-4 button,.flow-frame-5 button,.flow-frame-6 button,.flow-frame-8 button,.flow-frame-9 button{border:0}
+.flow-frame-4 [data-name="Close button"],.flow-frame-5 [data-name="Close button"]{padding:0;background:transparent}
+.flow-frame-4 [data-name="Filters"]{max-height:631px;overflow:auto;scrollbar-width:none}
+.filter-reset{background:transparent;padding:0;color:#79818c;font:400 14px/1.2 'Neue Haas Unica:Regular'}
+.long-flow{position:absolute;inset:0;background:#f9fafa;z-index:10}
+.long-flow-scroll{height:900px;width:1440px;overflow:auto;scrollbar-width:none}
+.long-flow-scroll::-webkit-scrollbar{display:none}
+.flow-modal-backdrop{position:absolute;inset:0;background:#16253e40;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50}
+.flow-modal{position:relative;width:640px;max-height:800px;overflow:auto;scrollbar-width:none;border:0;border-radius:28px;background:#fff;padding:36px;color:#333;box-shadow:0 12px 70px #172e4a22;outline:none;font:400 16px/1.4 'Neue Haas Unica:Regular'}
+.flow-modal h2{margin:0 35px 24px 0;font:400 28px/1.2 'Tinkoff Sans:Medium'}
+.flow-modal p{margin:12px 0;color:#79818c}
+.flow-modal-close{position:absolute;right:24px;top:24px;border:0;width:36px;height:36px;border-radius:50%;background:#e8f0ff;color:#428bf9;font-size:26px;line-height:1}
+.flow-primary{display:flex;align-items:center;justify-content:center;height:52px;padding:10px 24px;border:0;border-radius:16px;background:#ffdd2d;color:#333;font:400 16px/1.2 'Neue Haas Unica:Regular';margin-top:24px}
+.flow-modal .flow-primary{width:100%}
+.room-preview{width:100%;height:280px;object-fit:cover;border-radius:16px}
+.flow-frame-6 [role="button"]{cursor:pointer}
+.flow-frame-6 [data-node-id="374:21386"]{max-width:780px;overflow:hidden;text-overflow:ellipsis}
+.flow-frame-6 [data-node-id="374:21384"]{width:auto}
+.flow-frame-6 [data-node-id="374:21379"] button{padding:0;background:transparent}
+.selected-booking{position:absolute;left:31px;top:72px;width:308px;}
+.selected-flight{top:81px}
+.selected-flights{display:flex;flex-direction:column;gap:24px}
+.selected-flight-row{display:flex;align-items:flex-start;gap:20px;height:43px}
+.selected-airline{width:28px;height:28px;opacity:.9;flex-shrink:0}
+.selected-flight-end{display:flex;flex-direction:column;width:60px;flex-shrink:0;font:400 12px/1.1 'Neue Haas Unica:Regular'}
+.selected-flight-end strong{font:400 16px/1.1 'Neue Haas Unica:Medium';color:#333}
+.selected-flight-end span{color:#428bf9;line-height:1.2}
+.selected-flight-end small{font-size:12px;color:#79818c}
+.selected-flight-arrival{text-align:right}
+.selected-flight-path{flex:1;min-width:0;margin-inline:-12px;text-align:center;color:#a6a6a6}
+.selected-flight-path>div{display:flex;align-items:center;gap:4px;height:16px;font-size:16px;line-height:16px}
+.selected-flight-path>div span{height:1px;flex:1;background:#dfdfdf}
+.selected-flight-path small{font:400 12px/1.1 'Neue Haas Unica:Regular';color:#79818c;white-space:nowrap}
+.selected-baggage{display:flex;align-items:center;gap:8px;margin:24px 0 0;font:400 14px/1.2 'Neue Haas Unica:Regular';color:#79818c}
+.selected-baggage svg{color:#afb4bb}
+.selected-stay-photo{width:308px;height:118px;object-fit:cover;border-radius:20px}
+.selected-stay-heading{display:flex;align-items:center;gap:8px;margin-top:16px}
+.selected-stay-heading h4{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 16px/1.2 'Neue Haas Unica:Medium'}
+.selected-stay-heading>span{display:flex;align-items:center;gap:2px;height:20px;padding:0 6px;border-radius:100px;background:#f2f4f7;font-size:12px}
+.selected-stay-heading img{width:16px;height:16px}
+.selected-room-name{margin:6px 0 12px;color:#79818c;font:400 14px/1.2 'Neue Haas Unica:Regular'}
+.selected-stay-meta{display:flex;align-items:center;gap:12px;font:400 12px/1.2 'Neue Haas Unica:Regular';color:#79818c;white-space:nowrap}
+.selected-stay-meta>span{display:flex;align-items:center;gap:4px}
+.selected-stay-meta img{width:16px;height:16px}
+.manual-choice-card[data-skipped=true] .selected-booking{filter:grayscale(1);opacity:.55}
+.manual-validation{position:absolute;left:481px;top:538px;color:#bd5d4c;font-size:14px}
+.lever-trigger{position:absolute;left:706px;top:49px;width:104px;height:353px;z-index:3;cursor:pointer;background:transparent;border:0;border-radius:30px;padding:0}
+.lever-trigger:disabled{cursor:default}
+.flow-history{list-style:none;padding:0;margin:0}
+.flow-history li{position:relative;padding:0 0 24px 28px;border-left:2px solid #e8ebef;margin-left:8px}
+.flow-history li:before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#d7e5fc;box-shadow:0 0 0 4px #fff}
+.flow-history li:first-child:before{background:#5fc877}
+.flow-history li:last-child{padding-bottom:0;border-left-color:transparent}
+.flow-history time{display:block;color:#79818c;font-size:14px;margin-top:4px}
+.flow-document{padding:24px;border:1px solid #edf0f4;border-radius:16px;background:#fbfdff}
+.flow-document h3{margin:0 0 16px;font:400 20px/1.2 'Neue Haas Unica:Medium'}
+.flow-document dl{display:grid;grid-template-columns:145px 1fr;gap:12px;margin:0}
+.flow-document dt{color:#79818c}.flow-document dd{margin:0}
+.flow-success{width:64px;height:64px;display:grid;place-items:center;background:#e6f7eb;border-radius:50%;color:#00a328;font-size:36px;margin-bottom:24px}
+.flow-frame-8 [data-name="Content"],.flow-frame-9 [data-name="Content"]{padding-bottom:28px}
+.flow-frame-5 .hotel-results{left:172px;top:205px;height:631px}
+.flow-frame-5 .kazan-map{left:769px;top:202px;width:607px;height:634px}
+.flow-frame-5 .kazan-map.map-wide{left:172px;width:1204px}
+.flow-frame-5 .designed-map-scene{left:0;width:607px;height:634px}
+.flow-frame-5 .designed-map-image{width:607px;height:634px}
+.flow-frame-5 .designed-map .map-zoom{right:0}
+.flow-frame-9 button:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){.flow-modal-backdrop{backdrop-filter:none}}

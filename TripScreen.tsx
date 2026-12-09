@@ -4,30 +4,34 @@ import {playSpinSound} from './spinSound';
 import TripTitle from './TripTitle';
 import BookingModeSwitch from './BookingModeSwitch';
 import ManualBooking from './ManualBooking';
+import TripReview from './TripReview';
+import TripDetails from './TripDetails';
+import Modal from './Modal';
+import {rooms,flightOptions,bundleOptions} from './travelData';
 import AllVariants from './AllVariants';
 import FlightSearch from './FlightSearch';
 import HotelSearch from './HotelSearch';
 import {hotelOptions} from './hotelData';
-const assetPathPrefix = "./assets";
+const assetPathPrefix = "./assets/flow/1";
 import { ShaderEffect } from "@figma/expressive-components";
 import { setup as setupCodeComponentId_b1088dfc8aac18238bdf297986cd9bd79cb1a91d_41bf3a05cd242f2f08161b465bb9c6f8bcf8675d, render as renderCodeComponentId_b1088dfc8aac18238bdf297986cd9bd79cb1a91d_41bf3a05cd242f2f08161b465bb9c6f8bcf8675d, manifest as manifestCodeComponentId_b1088dfc8aac18238bdf297986cd9bd79cb1a91d_41bf3a05cd242f2f08161b465bb9c6f8bcf8675d } from "./lib/custom-effects/CodeComponentId_b1088dfc8aac18238bdf297986cd9bd79cb1a91d_41bf3a05cd242f2f08161b465bb9c6f8bcf8675d";
-const machineBody = `${assetPathPrefix}/machine-body.png`;
-const machineLeverUp = `${assetPathPrefix}/lever-up.png`;
-const machineLeverDown = `${assetPathPrefix}/lever-down.png`;
+const machineBody = "./assets/machine-body.png";
+const machineLeverUp = "./assets/lever-up.png";
+const machineLeverDown = "./assets/lever-down.png";
 const imgRectangle73 = `${assetPathPrefix}/2362f.png`;
 const imgRectangle74 = `${assetPathPrefix}/1b6d9.png`;
-const imgEllipse8 = `${assetPathPrefix}/22ec6.png`;
-const imgEllipse9 = `${assetPathPrefix}/3cd61.png`;
-const imgEllipse10 = `${assetPathPrefix}/eb74a.png`;
+const imgEllipse8 = `${assetPathPrefix}/5973f.png`;
+const imgEllipse9 = `${assetPathPrefix}/99252.png`;
+const imgEllipse10 = `${assetPathPrefix}/c4b8e.png`;
 const imgRectangle75 = `${assetPathPrefix}/74d2b.png`;
-const imgEllipse11 = `${assetPathPrefix}/b56d9.png`;
+const imgEllipse11 = `${assetPathPrefix}/6dda6.png`;
 const imgLogo = `${assetPathPrefix}/ec5a4.svg`;
 const imgGroup = `${assetPathPrefix}/6f7a0.svg`;
 const imgGroup3 = `${assetPathPrefix}/37141.svg`;
 const imgKeylineIconsCircleQuestionFill = `${assetPathPrefix}/61984.svg`;
 const imgBasilSettingsSolid = `${assetPathPrefix}/31c55.svg`;
 const imgFrame35 = `${assetPathPrefix}/2526a.svg`;
-const imgGroup1 = `${assetPathPrefix}/70218.svg`;
+const imgGroup1 = `${assetPathPrefix}/ff1c3.svg`;
 const imgEllipse20 = `${assetPathPrefix}/d5cd8.svg`;
 const imgEllipse21 = `${assetPathPrefix}/cc9df.svg`;
 const imgFrame = `${assetPathPrefix}/8cbd0.svg`;
@@ -155,10 +159,15 @@ function ReelCard({item}) {return (<div className="bg-white content-stretch flex
 export default function TripScreen() {
  const [tripTitle,setTripTitle]=useState(()=>{try{return localStorage.getItem('tbank-trip-name')||'Новая командировка'}catch{return 'Новая командировка'}});
  const [mode,setMode]=useState<'auto'|'manual'>('auto');
- const [screen,setScreen]=useState<'variants'|'flight'|'hotel'|null>(null);
+ const [screen,setScreen]=useState<'variants'|'flight'|'hotel'|'review'|'trip'|null>(null);
  const [tripCity,setTripCity]=useState('Казань');
  const [tripDates,setTripDates]=useState('8 – 11 дек');
- const [manualSelection,setManualSelection]=useState({flight:null,hotel:null,skipFlight:false,skipHotel:false});
+ const [officeTime,setOfficeTime]=useState('11:00');
+ const [project,setProject]=useState('Развитие корпоративного портала');
+ const [returnTo,setReturnTo]=useState<'review'|'trip'|null>(null);
+ const [validation,setValidation]=useState('');
+ const [popup,setPopup]=useState<null|'submitted'|'history'|'flight'|'hotel'|'order'>(null);
+ const [manualSelection,setManualSelection]=useState({flight:null,hotel:null,room:null,flightOverride:null,skipFlight:false,skipHotel:false});
  function renameTrip(title){setTripTitle(title);try{localStorage.setItem('tbank-trip-name',title)}catch{}}
 
  const [purpose,setPurpose]=useState('Встреча с командой разработки');
@@ -171,14 +180,18 @@ export default function TripScreen() {
  const timers=useRef<ReturnType<typeof setTimeout>[]>([]);
  useEffect(()=>()=>{timers.current.forEach(clearTimeout);playback.current?.stop()},[]);
  const [hotel,setHotel]=useState(0);
- const [summary,setSummary]=useState(false);
+ const [selectedBundle,setSelectedBundle]=useState<number|null>(null);
+
  const hotels=[
   {name:'Venera Kazan City Hotel',image:imgRectangle73,dist:'100 м от офиса',airline:imgEllipse10,departure:'07:40',arrival:'09:20'},
   {name:'Миллениум Панорама',image:imgRectangle75,dist:'500 м от офиса',airline:imgEllipse11,departure:'06:55',arrival:'08:35'},
   {name:'DION INN Hotel',image:imgRectangle74,dist:'250 м от офиса',airline:imgEllipse8,departure:'07:30',arrival:'09:10'}
  ];
+ const bundle=selectedBundle===null?null:bundleOptions[selectedBundle];
+ const activeHotel=bundle?{...hotels[hotel],...bundle,...hotelOptions[bundle.hotelIndex],dist:hotelOptions[bundle.hotelIndex].distance+' от офиса'}:hotels[hotel];
  function spin(){
   if(busy.current)return;
+  setSelectedBundle(null);
   busy.current=true;setSpinning(true);setLeverDown(true);
   playback.current?.stop();playback.current=playSpinSound();
   timers.current.push(setTimeout(()=>setShowReel(true),220));
@@ -189,6 +202,22 @@ export default function TripScreen() {
  }
 
 
+
+ const pickedHotel=mode==='manual'?hotelOptions[manualSelection.hotel??0]:hotelOptions[bundle?.hotelIndex??[0,4,1][hotel]];
+ const pickedFlight=mode==='manual'?(manualSelection.flightOverride??flightOptions[manualSelection.flight??0]):{...flightOptions[0],...activeHotel};
+ const trip={id:'D4BE07F3',title:tripTitle==='Новая командировка'?'Командировка в '+tripCity:tripTitle,city:tripCity,dates:tripDates,officeTime,project,purpose,hotel:pickedHotel,flight:pickedFlight,room:rooms[mode==='manual'?(manualSelection.room??0):0],skipFlight:mode==='manual'&&manualSelection.skipFlight,skipHotel:mode==='manual'&&manualSelection.skipHotel};
+ function next(){
+  if(!tripCity.trim()||!tripDates.trim()){setValidation('Заполните город и даты поездки');return}
+  if(mode==='manual'&&(!manualSelection.skipFlight&&manualSelection.flight===null||!manualSelection.skipHotel&&manualSelection.hotel===null)){setValidation('Выберите перелёт и отель или отметьте, что они не требуются');return}
+  setValidation('');setScreen('review');
+ }
+ function edit(kind){
+  setReturnTo(screen==='trip'?'trip':'review');
+  if(kind==='form'){setScreen(null);return}
+  if(mode==='auto')setManualSelection({flight:0,hotel:hotelOptions.indexOf(pickedHotel),room:0,flightOverride:pickedFlight,skipFlight:false,skipHotel:false});
+  setMode('manual');setScreen(kind);
+ }
+ function closePopup(){if(popup==='submitted')setScreen('trip');setPopup(null)}
 
   return (
     <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] size-full" data-node-id="350:5716" data-name="1">
@@ -277,6 +306,7 @@ export default function TripScreen() {
             <img alt="" className="machine-lever-ball machine-lever-ball-up" src={machineLeverUp} width="104" height="322" />
             <img alt="" className="machine-lever-ball machine-lever-ball-down" src={machineLeverDown} width="104" height="322" />
           </div>
+          <button type="button" className="lever-trigger" aria-label="Крутить рычаг" onClick={spin} disabled={spinning}/>
           <img alt="" className="machine-body" src={machineBody} width="743" height="426" />
         </div>
         <div className="trip-reel absolute h-[278px] left-[560px] overflow-clip rounded-[40px] top-[156px] w-[582px]" data-node-id="350:5775">
@@ -402,11 +432,11 @@ export default function TripScreen() {
             <div className="bg-white content-stretch flex gap-[12px] items-center pl-[18px] pr-[20px] py-[18px] relative rounded-[24px] shrink-0 w-full" data-node-id="350:5838">
               <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="350:5839">
                 <div className="h-[96px] relative rounded-[20px] shrink-0 w-[144px]" data-node-id="350:5840">
-                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src={hotels[hotel].image} />
+                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full" src={activeHotel.image} />
                 </div>
                 <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0" data-node-id="350:5841">
                   <div className="content-stretch flex gap-[6px] items-start relative shrink-0 w-[142px]" data-node-id="350:5842">
-                    <p className="hotel-name [word-break:break-word] flex-[1_0_0] font-['Neue_Haas_Unica:Medium'] leading-[1.2] min-w-px not-italic overflow-hidden relative text-[#333] text-[14px] text-ellipsis" data-node-id="350:5843">{hotels[hotel].name}</p>
+                    <p className="hotel-name [word-break:break-word] flex-[1_0_0] font-['Neue_Haas_Unica:Medium'] leading-[1.2] min-w-px not-italic overflow-hidden relative text-[#333] text-[14px] text-ellipsis" data-node-id="350:5843">{activeHotel.name}</p>
                     <div className="bg-[#f2f4f7] content-stretch flex gap-[2px] h-[16px] items-center px-[6px] relative rounded-[80.337px] shrink-0 w-[32px]" data-node-id="350:5844" data-name="Stars">
                       <p className="[word-break:break-word] font-['Neue_Haas_Unica:Medium'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[12px] whitespace-nowrap" data-node-id="350:5845">
                         4
@@ -429,7 +459,7 @@ export default function TripScreen() {
                       <div className="relative shrink-0 size-[16px]" data-node-id="350:5856" data-name="Frame">
                         <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame2} />
                       </div>
-                      <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[12px] whitespace-nowrap" data-node-id="350:5858">{hotels[hotel].dist}</p>
+                      <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[12px] whitespace-nowrap" data-node-id="350:5858">{activeHotel.dist}</p>
                     </div>
                   </div>
                 </div>
@@ -440,11 +470,11 @@ export default function TripScreen() {
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative" data-node-id="350:5860" data-name="Flights">
                 <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full" data-node-id="350:5861" data-name="Flight">
                   <div className="opacity-[0.9] relative shrink-0 size-[20px]" data-node-id="350:5862">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" height="20" src={hotels[hotel].airline} width="20" />
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" height="20" src={activeHotel.airline} width="20" />
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] items-start min-w-px relative" data-node-id="350:5863">
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[56px]" data-node-id="350:5864">
-                      <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5865">{hotels[hotel].departure}</p>
+                      <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5865">{activeHotel.departure}</p>
                       <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.2] relative shrink-0 text-[#428bf9] text-[12px] whitespace-nowrap" data-node-id="350:5866">
                         Москва
                       </p>
@@ -461,7 +491,7 @@ export default function TripScreen() {
                       </p>
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-end not-italic relative shrink-0 text-right w-[56px]" data-node-id="350:5876">
-                      <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5877">{hotels[hotel].arrival}</p>
+                      <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5877">{activeHotel.arrival}</p>
                       <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.2] relative shrink-0 text-[#428bf9] text-[12px] whitespace-nowrap" data-node-id="350:5878">
                         Казань
                       </p>
@@ -473,12 +503,12 @@ export default function TripScreen() {
                 </div>
                 <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full" data-node-id="350:5880" data-name="Flight">
                   <div className="opacity-[0.9] relative shrink-0 size-[20px]" data-node-id="350:5881">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" height="20" src={imgEllipse9} width="20" />
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" height="20" src={bundle?.returnAirline??imgEllipse9} width="20" />
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] items-start min-w-px relative" data-node-id="350:5882">
                     <div className="[word-break:break-word] content-stretch flex flex-col items-start not-italic relative shrink-0 w-[56px]" data-node-id="350:5883">
                       <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5884">
-                        17:20
+                        {bundle?.returnDeparture??'17:20'}
                       </p>
                       <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.2] relative shrink-0 text-[#428bf9] text-[12px] whitespace-nowrap" data-node-id="350:5885">
                         Казань
@@ -497,7 +527,7 @@ export default function TripScreen() {
                     </div>
                     <div className="[word-break:break-word] content-stretch flex flex-col items-end not-italic relative shrink-0 text-right w-[56px]" data-node-id="350:5895">
                       <p className="font-['Neue_Haas_Unica:Medium'] leading-[1.1] min-w-full relative shrink-0 text-[#333] text-[14px] w-[min-content]" data-node-id="350:5896">
-                        19:10
+                        {bundle?.returnArrival??'19:10'}
                       </p>
                       <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.2] relative shrink-0 text-[#428bf9] text-[12px] whitespace-nowrap" data-node-id="350:5897">
                         Москва
@@ -663,7 +693,7 @@ export default function TripScreen() {
                     <p className="min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="350:5979">
                       В офис к
                     </p>
-                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5980" aria-label="В офис к" defaultValue="11:00"/>
+                    <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5980" aria-label="В офис к" value={officeTime} onChange={e=>setOfficeTime(e.target.value)}/>
                   </div>
                   <div className="relative shrink-0 size-[24px]" data-node-id="350:5981" data-name="ci:clock">
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgCiClock} />
@@ -677,7 +707,7 @@ export default function TripScreen() {
                   <p className="min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="350:5986">
                     Проект
                   </p>
-                  <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5987" aria-label="Проект" defaultValue="Развитие корпоративного портала"/>
+                  <input className="relative shrink-0 text-[#333] text-[16px] whitespace-nowrap trip-input" data-node-id="350:5987" aria-label="Проект" value={project} onChange={e=>setProject(e.target.value)}/>
                 </div>
                 <div className="relative shrink-0 size-[24px]" data-node-id="350:5988">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame36} />
@@ -714,20 +744,33 @@ export default function TripScreen() {
             {spinning ? "Подбираем…" : "Крутить"}
           </p>
         </button>
-        <button type="button" className="absolute bg-[#ffdd2d] content-stretch flex h-[52px] items-center justify-center left-[1056px] p-[10px] rounded-[16px] top-[690px] w-[184px]" data-node-id="350:6005" onClick={()=>setSummary(true)} disabled={spinning}>
+        <button type="button" className="absolute bg-[#ffdd2d] content-stretch flex h-[52px] items-center justify-center left-[1056px] p-[10px] rounded-[16px] top-[690px] w-[184px]" data-node-id="350:6005" onClick={next} disabled={spinning}>
           <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="350:6006">
             Далее
           </p>
         </button>
         {mode==='auto'&&<button type="button" className="all-variants-link" onClick={()=>setScreen('variants')} disabled={spinning}>Смотреть все варианты</button>}
+        {validation&&<p className="manual-validation" role="alert">{validation}</p>}
         <BookingModeSwitch mode={mode} onChange={setMode} disabled={spinning}/>
-        <div className="manual-mode-content" hidden={mode!=='manual'}><ManualBooking onOpen={setScreen} selection={manualSelection} hotels={hotelOptions} city={tripCity} dates={tripDates} onCityChange={setTripCity} onDatesChange={setTripDates} onSelection={(kind,index)=>setManualSelection(s=>({...s,[kind]:index}))} onSkipChange={(kind,checked)=>setManualSelection(s=>({...s,[kind==='flight'?'skipFlight':'skipHotel']:checked}))}/></div>
+        <div className="manual-mode-content" hidden={mode!=='manual'}><ManualBooking onOpen={kind=>{setValidation('');setScreen(kind)}} selection={manualSelection} hotels={hotelOptions} city={tripCity} dates={tripDates} onCityChange={setTripCity} onDatesChange={setTripDates} onSelection={(kind,index)=>setManualSelection(s=>({...s,[kind]:index}))} onSkipChange={(kind,checked)=>setManualSelection(s=>({...s,[kind==='flight'?'skipFlight':'skipHotel']:checked}))}/></div>
       </div>
     </div>
-      {screen==='variants'&&<AllVariants tripTitle={tripTitle} city={tripCity} dates={tripDates} onClose={()=>setScreen(null)} onChoose={i=>{setHotel([0,2,1,1][i]);setScreen(null)}}/>}
-      {screen==='flight'&&<FlightSearch tripTitle={tripTitle} city={tripCity} dates={tripDates} onClose={()=>setScreen(null)} onChoose={i=>{setManualSelection(s=>({...s,flight:i}));setScreen(null)}}/>}
-      {screen==='hotel'&&<HotelSearch tripTitle={tripTitle} city={tripCity} dates={tripDates} onClose={()=>setScreen(null)} onChoose={i=>{setManualSelection(s=>({...s,hotel:i}));setScreen(null)}}/>}
-      {summary && <div className="summary-overlay" onClick={()=>setSummary(false)}><section role="dialog" aria-modal="true" aria-label="Ваша командировка" className="summary-card" onClick={e=>e.stopPropagation()}><h2>{tripTitle}</h2><p>{tripCity} · {tripDates}</p><p>{mode==='manual'?(manualSelection.skipHotel?'Проживание не требуется':manualSelection.hotel!==null?hotelOptions[manualSelection.hotel].name:'Отель не выбран'):hotels[hotel].name}</p>{mode==='manual'&&<p>{manualSelection.skipFlight?'Перелет не требуется':manualSelection.flight!==null?'Перелет выбран':'Перелет не выбран'}</p>}<p>{purpose}</p><button type="button" onClick={()=>setSummary(false)}>Вернуться</button></section></div>}
+      {screen==='variants'&&<AllVariants tripTitle={tripTitle} city={tripCity} dates={tripDates} onClose={()=>setScreen(null)} onChoose={i=>{setHotel([0,2,1,1][i]);setSelectedBundle(i);setScreen(null)}}/>}
+      {screen==='flight'&&<FlightSearch tripTitle={tripTitle} city={tripCity} dates={tripDates} onClose={()=>{setScreen(returnTo);setReturnTo(null)}} onChoose={i=>{setManualSelection(s=>({...s,flight:i,flightOverride:null,skipFlight:false}));setScreen(returnTo);setReturnTo(null)}}/>}
+      {screen==='hotel'&&<HotelSearch tripTitle={tripTitle} city={tripCity} dates={tripDates} officeTime={officeTime} onClose={()=>{setScreen(returnTo);setReturnTo(null)}} onChoose={(i,room)=>{setManualSelection(s=>({...s,hotel:i,room,skipHotel:false}));setScreen(returnTo);setReturnTo(null)}}/>}
+
+      {screen==='review'&&<TripReview trip={trip} onEdit={edit} onSubmit={()=>setPopup('submitted')}/>}
+      {screen==='trip'&&<TripDetails trip={trip} onEdit={edit} onHistory={()=>setPopup('history')} onDocument={setPopup}/>}
+      {popup&&<Modal title={popup==='submitted'?'Заявка отправлена':popup==='history'?'История командировки':popup==='flight'?'Авиабилеты':popup==='hotel'?'Подтверждение проживания':'Приказ о командировке'} onClose={closePopup}>
+       {popup==='submitted'?<><div className="flow-success">✓</div><p>Командировка в {tripCity} отправлена на согласование руководителю.</p><p>Статус заявки и документы будут доступны на странице поездки.</p><button className="flow-primary" onClick={closePopup}>Открыть командировку</button></>:popup==='history'?<ol className="flow-history">{[
+        ['Командировка согласована','Вчера, 14:33 · Большой Босс'],
+        ['Заявка отправлена на согласование','Вчера, 12:08 · Антон А.'],
+        ['Выбраны перелёт и проживание','Вчера, 12:05 · Антон А.'],
+        ['Обновлены даты поездки','Вчера, 12:02 · Антон А.'],
+        ['Создан черновик командировки','Вчера, 12:00 · Антон А.']
+       ].map(([event,date])=><li key={event}><strong>{event}</strong><time>{date}</time></li>)}</ol>:<div className="flow-document"><h3>{trip.title}</h3><dl><dt>Сотрудник</dt><dd>Антон А.</dd><dt>Номер заявки</dt><dd>{trip.id}</dd><dt>Даты</dt><dd>{trip.dates}</dd>{popup==='flight'?<><dt>Туда</dt><dd>{trip.flight.departure} Москва → {trip.flight.arrival} {trip.city}</dd><dt>Обратно</dt><dd>{trip.flight.returnDeparture} {trip.city} → {trip.flight.returnArrival} Москва</dd><dt>Багаж</dt><dd>{trip.flight.baggage}</dd></>:popup==='hotel'?<><dt>Отель</dt><dd>{trip.hotel.name}</dd><dt>Адрес</dt><dd>{trip.hotel.address}</dd><dt>Номер</dt><dd>{trip.room.summary}</dd><dt>Питание</dt><dd>Завтрак включён</dd><dt>Заезд / выезд</dt><dd>С 14:00 / до 12:00</dd></>:<><dt>Город</dt><dd>{trip.city}</dd><dt>Проект</dt><dd>{trip.project}</dd><dt>Цель</dt><dd>{trip.purpose}</dd><dt>Согласовал</dt><dd>Большой Босс</dd></>}</dl><p>Демонстрационный документ</p></div>}
+      </Modal>}
+
     </div>
   );
 }
