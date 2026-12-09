@@ -25,5 +25,5 @@ export default function Modal({title,onClose,children,centered=false,variant='de
   window.addEventListener('keydown',handle);
   return()=>{window.removeEventListener('keydown',handle);backgrounds.forEach(([element,inert])=>element.inert=inert);if(previous?.isConnected)previous.focus({preventScroll:true})};
  },[]);
- return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className={`flow-modal ${centered?'flow-modal-centered':''} flow-modal-${variant}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>{variant==='limit'?<img src="./assets/flow/14/de532.svg" width="20" height="20" alt=""/>:'×'}</button><h2 id={id}>{title}</h2>{children}</section></div>;
+ return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className={`flow-modal ${centered?'flow-modal-centered':''} flow-modal-${variant}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>{(variant==='limit'||variant==='submitted')?<img src="./assets/flow/14/de532.svg" width="20" height="20" alt=""/>:'×'}</button><h2 id={id}>{title}</h2>{children}</section></div>;
 }

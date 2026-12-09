@@ -13,7 +13,7 @@ export function playSpinSound(){
  const audio=audioContext??=new AudioEngine();
  void audio.resume();
  const master=audio.createGain();
- master.gain.value=.12;
+ master.gain.value=.20;
  master.connect(audio.destination);
  const sources:AudioScheduledSourceNode[]=[];
  const start=audio.currentTime+.01;

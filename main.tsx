@@ -8,13 +8,13 @@ import './LandingScene.css';
 
 function App(){
  const screen=useRef<HTMLDivElement>(null),landing=useRef<HTMLDivElement>(null),closeButton=useRef<HTMLButtonElement>(null);
- const [scale,setScale]=useState(1),[open,setOpen]=useState(false),[flow,setFlow]=useState('ticket');
+ const [scale,setScale]=useState(1),[open,setOpen]=useState(false),[flow,setFlow]=useState('ticket'),[restart,setRestart]=useState(0);
  useEffect(()=>{if(!open)return;closeButton.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('.flow-modal-backdrop,[data-notification-panel]')){e.preventDefault();setOpen(false)}};window.addEventListener('keydown',key);return()=>{window.removeEventListener('keydown',key);landing.current?.focus()}},[open]);
  useLayoutEffect(()=>{
   const observer=new ResizeObserver(([entry])=>setScale(entry.contentRect.width/1440));
   if(screen.current){setScale(screen.current.clientWidth/1440);observer.observe(screen.current)}
   return ()=>observer.disconnect();
  },[open]);
- return <main className="start-page"><div ref={landing} className="landing-scene" inert={open}><LandingScene onOpen={()=>setOpen(true)}/></div>{open&&<div className="prototype-overlay" role="dialog" aria-modal="true" aria-label="Прототип сервиса командировок" onClick={()=>setOpen(false)}><div className="prototype-stage" onClick={e=>e.stopPropagation()}><button ref={closeButton} className="prototype-close" aria-label="Закрыть прототип" onClick={()=>setOpen(false)}>×</button><FlowSelector value={flow} onChange={setFlow}/><div className="tablet" aria-label="Макет планшета"><span className="camera"/><div ref={screen} className="tablet-screen"><div className="design-canvas" style={{transform:`scale(${scale})`}}><TripScreen key={flow} initialFlow={flow}/></div></div></div></div></div>}</main>;
+ return <main className="start-page"><div ref={landing} className="landing-scene" inert={open}><LandingScene onOpen={()=>setOpen(true)}/></div>{open&&<div className="prototype-overlay" role="dialog" aria-modal="true" aria-label="Прототип сервиса командировок" onClick={()=>setOpen(false)}><div className="prototype-stage" onClick={e=>e.stopPropagation()}><button ref={closeButton} className="prototype-close" aria-label="Закрыть прототип" onClick={()=>setOpen(false)}>×</button><FlowSelector value={flow} onChange={setFlow} onReset={()=>{try{localStorage.removeItem('tbank-trip-name')}catch{}setRestart(n=>n+1)}}/><div className="tablet" aria-label="Макет планшета"><span className="camera"/><div ref={screen} className="tablet-screen"><div className="design-canvas" style={{transform:`scale(${scale})`}}><TripScreen key={`${flow}-${restart}`} initialFlow={flow}/></div></div></div></div></div>}</main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

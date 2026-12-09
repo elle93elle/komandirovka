@@ -125,3 +125,10 @@
 .flight-change-route svg.flight-change-return{transform:rotate(-90deg)}
 .flight-change-route strong{display:block;font-size:18px;line-height:24px;font-weight:500}
 .flight-change-route span{display:block;color:#79818c;font-size:16px;line-height:23px;margin-top:2px}
+
+.flow-modal-submitted{width:432px;padding:24px;border-radius:24px}
+.flow-modal-submitted h2{width:364px;margin:0 20px 6px 0;font:400 20px/25px 'Tinkoff Sans:Medium';color:#333}
+.flow-modal-submitted>p{width:298px;margin:0 0 20px;color:#333;font:400 16px/19px 'Neue Haas Unica:Regular'}
+.flow-modal-submitted .flow-primary{width:384px;height:48px;margin:0;padding:10px;border-radius:16px;font:400 16px/1.2 'Neue Haas Unica:Regular'}
+.flow-modal-submitted .flow-modal-close{right:24px;top:24px;width:20px;height:20px;padding:0}
+.flow-modal-submitted .flow-modal-close img{display:block;width:20px;height:20px}
