@@ -1,0 +1,21 @@
+.manual-booking-grid{position:absolute;left:481px;top:91px;width:759px;height:420px;display:grid;grid-template-columns:372px 372px;gap:15px}
+.manual-choice-card{position:relative;width:372px;height:420px;overflow:hidden;border:1px solid rgba(244,247,250,.8);border-radius:20px;background:#fff;isolation:isolate}
+.manual-choice-heading{position:absolute;left:31px;top:31px;margin:0;font:400 22px/1 'Neue Haas Unica:Medium';color:#333;transition:color 180ms}
+.manual-card-glow{position:absolute;left:calc(50% + 7px);top:53px;transform:translateX(-50%);max-width:none;pointer-events:none;transition:filter 180ms,opacity 180ms}
+.manual-choice-hotel .manual-card-glow{top:38px}
+.manual-illustration{position:absolute;left:65px;top:58px;width:240px;height:240px;pointer-events:none;transition:filter 180ms,opacity 180ms}
+.manual-plane-crop{position:absolute;left:0;top:57px;width:235px;height:126px;overflow:hidden}
+.manual-plane-crop img{position:absolute;left:-2.88%;top:0;width:107%;height:100%;max-width:none}
+.manual-hotel-shadow{position:absolute;left:11.7px;top:159.7px;max-width:none}
+.manual-hotel-image{position:absolute;left:15px;top:42px;width:210px;height:157px;object-fit:cover;max-width:none}
+.manual-choice-button{position:absolute;left:31px;top:303px;width:308px;height:52px;padding:10px;border:0;border-radius:16px;background:#d8e7ff;color:#428bf9;display:flex;align-items:center;justify-content:center;font:400 16px/1.2 'Neue Haas Unica:Regular';transition:background 180ms,color 180ms}
+.manual-choice-button:disabled{background:#e9edf1;color:#9aa2ad;cursor:default}
+.manual-skip{position:absolute;left:35px;top:367px;display:flex;align-items:center;gap:6px;min-height:20px;color:#79818c;font:400 14px/1.2 'Neue Haas Unica:Regular';cursor:pointer;white-space:nowrap}
+.manual-skip input{appearance:none;display:grid;place-items:center;flex-shrink:0;width:20px;height:20px;margin:0;border:1px solid #e6e6e6;border-radius:4px;background:#f2f4f7;cursor:pointer;transition:background 140ms,border-color 140ms}
+.manual-skip input:checked{background:#ffdd2d;border-color:#ffdd2d}
+.manual-skip input:checked::after{content:'';width:10px;height:6px;border-left:2px solid #333333;border-bottom:2px solid #333333;transform:translateY(-1px) rotate(-45deg)}
+.manual-choice-card[data-skipped="true"] .manual-illustration{filter:grayscale(1);opacity:.7}
+.manual-choice-card[data-skipped="true"] .manual-card-glow{filter:grayscale(1);opacity:.25}
+.manual-choice-card[data-skipped="true"] .manual-choice-heading{color:#79818c}
+.manual-selected-name{position:absolute;left:31px;right:31px;top:274px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#79818c;font:400 12px/1.2 'Neue Haas Unica:Regular'}
+@media(prefers-reduced-motion:reduce){.manual-illustration,.manual-card-glow,.manual-choice-heading,.manual-choice-button,.manual-skip input{transition:none}}

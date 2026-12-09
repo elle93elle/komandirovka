@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.3334" height="21.5834" viewBox="0 0 23.3334 21.5834" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M6.41675 2.33341C6.41675 1.04475 7.46142 8.13802e-05 8.75008 8.13802e-05H9.33341H14.0001H14.5834C15.8721 8.13802e-05 16.9167 1.04475 16.9167 2.33341V4.08341H16.3334C15.2462 4.08341 14.3326 3.33979 14.0736 2.33341H9.2599C9.00088 3.33979 8.08732 4.08341 7.00008 4.08341H6.41675V2.33341Z" fill-rule="evenodd" clip-rule="evenodd" fill="#428BF9"/>
+<path id="Vector_2" d="M23.3334 10.5001H8.13802e-05V21.5834H18.6667C21.244 21.5834 23.3334 19.494 23.3334 16.9167V10.5001ZM11.0834 12.2501C9.79472 12.2501 8.75008 13.2947 8.75008 14.5834V15.1667H12.2501C13.5388 15.1667 14.5834 14.1221 14.5834 12.8334V12.2501H11.0834Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_59)"/>
+<path id="Vector_3" d="M8.13802e-05 9.91675C8.13802e-05 7.33942 2.08942 5.25008 4.66675 5.25008H23.3334V10.5001H8.13802e-05V9.91675Z" fill="#428BF9"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_59" x1="3.75008" y1="10.5001" x2="22.0036" y2="17.3623" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6FA5F7"/>
+<stop offset="1" stop-color="#97BDF7"/>
+</linearGradient>
+</defs>
+</svg>
