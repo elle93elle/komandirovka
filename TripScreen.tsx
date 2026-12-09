@@ -228,7 +228,7 @@ export default function TripScreen({initialFlow='ticket'}) {
   if(editingTrip&&editChanged)setResubmitted(false);setValidation('');setScreen(editingTrip?'edit':'review');
  }
  function edit(kind){
-  if(editingTrip&&screen==='trip'){setBaseline(currentDraft);setResubmitted(false)}
+  if(editingTrip&&screen==='trip'){setBaseline(currentDraft)}
   setReturnTo(editingTrip?'edit':screen==='trip'?'trip':'review');
   if(kind==='form'){setScreen(null);return}
   if(mode==='auto')setManualSelection({flight:0,hotel:hotelOptions.indexOf(pickedHotel),room:0,flightOverride:pickedFlight,skipFlight:false,skipHotel:false});

@@ -345,7 +345,7 @@ export default function TripList({onEdit,onNew}) {
             </button>
           </div>
         </div>)}
-        
+
       </div>
       <div className="absolute content-stretch flex items-center justify-between left-[136px] top-[32px] w-[1276px]" data-node-id="377:24663">
         <p className="[word-break:break-word] font-['Tinkoff_Sans:Medium'] leading-[normal] not-italic relative shrink-0 text-[#333] text-[28px] whitespace-nowrap" data-node-id="377:24664">
