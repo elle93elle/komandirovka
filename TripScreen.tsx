@@ -228,7 +228,7 @@ export default function TripScreen({initialFlow='ticket'}) {
   const replacement=initialFlow==='unavailable'&&editingIndex===0;
   const selection={...manualSelection,flight:i,flightOverride:null,skipFlight:false};
   const draft={...currentDraft,flight:i,skipFlight:false,needsFlightReplacement:replacement?false:currentDraft.needsFlightReplacement};
-  if(editingTrip){
+  if(editingTrip&&(i!==manualSelection.flight||currentDraft.needsFlightReplacement)){
    const previous=flightChanges.current.get(editingIndex);
    const before=!resubmitted&&pendingEdits.current.has(editingIndex)&&previous?previous.before:{flight:{...pickedFlight},city:tripCity,dates:tripDates};
    flightChanges.current.set(editingIndex,{before,after:{flight:{...flightOptions[i]},city:tripCity,dates:tripDates}});
