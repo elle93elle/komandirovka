@@ -7,9 +7,29 @@
 .landing-direct .tablet-menu button:active,.landing-direct .tablet-menu a:active{transform:scale(.98)}
 .landing-direct .tablet-menu{border-radius:0;clip-path:none}.landing-direct .tablet-menu button,.landing-direct .tablet-menu a{font-size:clamp(14px,calc(2.4vw - 2px),46px);padding:12px 20px;height:19%}.landing-direct .tablet-menu button{left:15.5%;width:35%}.landing-direct .tablet-menu a{left:55.5%;width:26%}
 
-.landing-direct .tablet-menu button,.landing-direct .tablet-menu a{isolation:isolate;overflow:visible;border:1px solid #ffffff70;border-radius:48% / 50%;color:#302442;font-weight:400;text-shadow:0 1px 1px #ffffff90;background:radial-gradient(ellipse at 30% 13%,#ffffffdd 0%,#ffffff55 12%,transparent 34%),radial-gradient(ellipse at 77% 85%,#d1bbff88,transparent 58%),linear-gradient(145deg,#e1d1ff 0%,#bc95e9 42%,#9d78d0 78%,#d6b7ff 100%);box-shadow:inset 0 2px 4px #ffffffdd,inset 0 -7px 12px #69509955,inset 4px 0 9px #fff8,0 8px 18px #3d23532b;transition:transform .65s cubic-bezier(.22,1.65,.4,1),filter .3s,box-shadow .3s;transform-origin:center;will-change:transform}
-.landing-direct .tablet-menu a{color:#51352c;background:radial-gradient(ellipse at 30% 13%,#ffffffdd 0%,#ffffff66 12%,transparent 34%),radial-gradient(ellipse at 77% 85%,#ffb89188,transparent 58%),linear-gradient(145deg,#ffdfc8 0%,#f8bc99 42%,#e69b78 78%,#ffd1ad 100%);box-shadow:inset 0 2px 4px #ffffffdd,inset 0 -7px 12px #a9664055,inset 4px 0 9px #fff8,0 8px 18px #683e272b}
-.landing-direct .tablet-menu button::before,.landing-direct .tablet-menu a::before{content:'';position:absolute;left:13%;top:9%;width:48%;height:13%;border-radius:50%;background:linear-gradient(90deg,transparent,#ffffffd9,transparent);filter:blur(1px);transform:rotate(-8deg);pointer-events:none}
-.landing-direct .tablet-menu button:hover,.landing-direct .tablet-menu a:hover,.landing-direct .tablet-menu button:focus-visible,.landing-direct .tablet-menu a:focus-visible{filter:brightness(1.05);transform:scale(1.09,1.07);box-shadow:inset 0 2px 4px #ffffffe0,inset 0 -7px 12px #72506e44,inset 4px 0 9px #fff8,0 11px 22px #38233233}
+.landing-direct .tablet-menu button,.landing-direct .tablet-menu a{
+ --bubble-rim:#c9b0ff99;--bubble-tint:#bca2ef25;--bubble-shade:#9164bf20;
+ isolation:isolate;overflow:visible;height:26%;border:1px solid #ffffff99;border-radius:50%;
+ color:#302442;font-weight:400;text-shadow:0 1px 3px #ffffffc0;
+ background:radial-gradient(ellipse at 42% 42%,#ffffff08 20%,var(--bubble-tint) 62%,var(--bubble-rim) 96%),linear-gradient(140deg,#ffffff22,var(--bubble-tint) 48%,#ffffff08);
+ box-shadow:inset 0 2px 3px #ffffffe0,inset 2px 0 7px #ffffff80,inset -3px -4px 8px var(--bubble-rim),inset 0 -2px 3px #ffffffb0,0 5px 13px var(--bubble-shade);
+ backdrop-filter:blur(1px);transition:transform .35s cubic-bezier(.2,1.4,.4,1),filter .3s;transform-origin:center;will-change:transform;
+}
+.landing-direct .tablet-menu button{top:28%}
+.landing-direct .tablet-menu a{top:55%;--bubble-rim:#ffc19d99;--bubble-tint:#ffc19d25;--bubble-shade:#bc795620;color:#51352c}
+.landing-direct .tablet-menu button::before,.landing-direct .tablet-menu a::before{
+ content:'';position:absolute;left:12%;top:9%;width:48%;height:26%;border-radius:50%;border-top:3px solid #ffffffdc;
+ background:linear-gradient(160deg,#ffffff88,transparent 58%);filter:blur(.5px);transform:rotate(-15deg);pointer-events:none;
+}
+.landing-direct .tablet-menu button::after,.landing-direct .tablet-menu a::after{
+ content:'';position:absolute;inset:5%;border-radius:50%;border-right:2px solid #ffe6ff8c;border-bottom:1px solid #e6ffefb0;pointer-events:none;
+}
+.landing-direct .tablet-menu button:hover,.landing-direct .tablet-menu a:hover,.landing-direct .tablet-menu button:focus-visible,.landing-direct .tablet-menu a:focus-visible{
+ filter:brightness(1.04);transform:translateY(-3px) scale(1.09,1.08);
+ box-shadow:inset 0 2px 3px #ffffffe0,inset 2px 0 7px #ffffff80,inset -3px -4px 8px var(--bubble-rim),inset 0 -2px 3px #ffffffb0,0 7px 16px var(--bubble-shade);
+}
 .landing-direct .tablet-menu button:active,.landing-direct .tablet-menu a:active{transform:scale(.97,1.02);transition-duration:.15s}
 @media(prefers-reduced-motion:reduce){.landing-direct .tablet-menu button,.landing-direct .tablet-menu a{transition:none;will-change:auto}}
+.landing-direct .tablet-menu button,.landing-direct .tablet-menu a{height:23%;padding:10px 16px;font-size:clamp(12px,1.8vw,32px)}
+.landing-direct .tablet-menu button{left:18%;top:29.5%;width:30%}
+.landing-direct .tablet-menu a{left:57%;top:56.5%;width:23%}

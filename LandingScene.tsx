@@ -1,5 +1,23 @@
 import React,{useEffect,useRef} from 'react';
-export default function LandingScene({onOpen}){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{const root=ref.current!;
+export default function LandingScene({onOpen}){const ref=useRef<HTMLDivElement>(null);
+const rebounds=useRef(new WeakMap<HTMLElement,Animation>());
+function liftBubble(e:React.PointerEvent<HTMLElement>){rebounds.current.get(e.currentTarget)?.cancel()}
+function settleBubble(e:React.PointerEvent<HTMLElement>){
+ if(e.pointerType==='touch'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const element=e.currentTarget;rebounds.current.get(element)?.cancel();
+ const animation=element.animate([
+  {transform:'translateY(-3px) scale(1.09,1.08)',offset:0},
+  {transform:'translateY(3px) scale(.93,1.065)',offset:.15},
+  {transform:'translateY(-2px) scale(1.055,.955)',offset:.3},
+  {transform:'translateY(1.5px) scale(.968,1.035)',offset:.45},
+  {transform:'translateY(-1px) scale(1.025,.98)',offset:.59},
+  {transform:'translateY(.7px) scale(.985,1.015)',offset:.72},
+  {transform:'translateY(-.3px) scale(1.008,.993)',offset:.85},
+  {transform:'translateY(0) scale(1)',offset:1}
+ ],{duration:1500,easing:'ease-in-out'});
+ rebounds.current.set(element,animation);
+}
+useEffect(()=>{const root=ref.current!;
 const source='./assets/landing-scene.png';
 const canvas=root.querySelector('canvas')!;
 const ctx=canvas.getContext('2d',{alpha:false});
@@ -52,4 +70,4 @@ background.onload=()=>{canvas.style.opacity='1';root.querySelector('.loading').h
 background.onerror=()=>{root.querySelector('.loading').textContent='Не удалось открыть изображение.'};
 background.src=source;
 
-return()=>{cancelAnimationFrame(raf);background.onload=null;background.onerror=null;document.removeEventListener('visibilitychange',visibility)}},[]);return <div className="landing-direct"><div ref={ref} className="scene"><canvas width="1672" height="941" aria-label="Уютный стол с планшетом"/><div className="loading">Загрузка…</div><div className="controls"><button type="button" aria-pressed="false">Пауза</button></div><nav className="tablet-menu" aria-label="Открыть проект"><img src="./assets/start-tablet-clean.png" alt=""/><button type="button" aria-label="Прототип" onClick={onOpen}>Прототип</button><a aria-label="Figma" href="https://www.figma.com/design/o5JGDaMH5Lstb7aV72qh2H/?node-id=343-5642" target="_blank" rel="noopener noreferrer">Figma</a></nav></div></div>}
+return()=>{cancelAnimationFrame(raf);background.onload=null;background.onerror=null;document.removeEventListener('visibilitychange',visibility)}},[]);return <div className="landing-direct"><div ref={ref} className="scene"><canvas width="1672" height="941" aria-label="Уютный стол с планшетом"/><div className="loading">Загрузка…</div><div className="controls"><button type="button" aria-pressed="false">Пауза</button></div><nav className="tablet-menu" aria-label="Открыть проект"><img src="./assets/start-tablet-clean.png" alt=""/><button onPointerEnter={liftBubble} onPointerLeave={settleBubble} type="button" aria-label="Прототип" onClick={onOpen}>Прототип</button><a onPointerEnter={liftBubble} onPointerLeave={settleBubble} aria-label="Figma" href="https://www.figma.com/design/o5JGDaMH5Lstb7aV72qh2H/?node-id=343-5642" target="_blank" rel="noopener noreferrer">Figma</a></nav></div></div>}
