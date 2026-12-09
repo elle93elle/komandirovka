@@ -93,3 +93,21 @@
 .flow-frame-4 [data-name="Flights list"]{padding-top:12px;margin-top:-12px}
 .flow-frame-9 [data-node-id="374:21893"]{border-radius:24px}
 .flow-frame-4 [data-name="Flights list"]{padding-top:0;margin-top:0}.flow-frame-4 [data-name="Flights in limit"]{padding-top:14px}
+
+[data-nav-trips]{border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
+.edit-trip-title{position:absolute;left:136px;top:94px;color:#333}.edit-trip-title h1{margin:0;font:400 28px/1.1 'Tinkoff Sans:Medium';letter-spacing:-.28px}.edit-trip-title p{margin:8px 0 0;color:#79818c;font:400 16px/1.2 'Neue Haas Unica:Regular'}
+.long-flow .flow-edit-initial [data-name="Content"]{top:172px;height:700px}.long-flow .flow-edit-changed [data-name="Content"]{top:149px;height:723px}
+.transport-over-limit{margin-left:12px;padding:4px 8px;border-radius:100px;background:linear-gradient(108deg,#f04f51b8,#f04f518c);color:#fff;font:400 12px/1.2 'Neue Haas Unica:Regular'}
+.long-flow [data-name="Content"]>div>.edit-trip-submit{box-shadow:none;margin:0;width:432px;flex-shrink:0}
+.flow-frame-10 button{border:0;cursor:pointer}.flow-frame-10 [data-node-id="377:24547"] button{background:transparent}.flow-frame-10 [data-node-id="377:24547"] [aria-pressed=true]{background:#428bf9;color:white}.flow-frame-10 [data-node-id="377:24547"] [aria-pressed=true] p{color:white}.flow-frame-10 [data-node-id="377:24547"] [aria-pressed=false] p{color:#79818c}.flow-frame-10 [data-node-id="377:24547"] [data-node-id="377:24553"]{background:#ffdd2d}.flow-frame-10 [data-node-id="377:24557"]{padding-bottom:20px}
+.empty-drafts{padding:36px;width:100%;border-radius:24px;background:white}.empty-drafts h2{font:400 24px/1.2 'Tinkoff Sans:Medium'}.empty-drafts p{color:#79818c}
+.flow-modal-limit{width:432px;padding:24px;border-radius:24px}.flow-modal-limit h2{font-size:20px;margin:0 30px 6px 0}.flow-modal-limit p{color:#333;margin:0 0 20px;max-width:298px;line-height:1.2}.flow-modal-limit .flow-modal-close{right:18px;top:18px;width:24px;height:24px;font-size:24px}.limit-reason{display:block;width:100%;height:180px;padding:12px 16px;border:0;border-radius:16px;background:#f2f4f7;resize:none;color:#333;outline-offset:3px;font:400 16px/1.2 'Neue Haas Unica:Regular'}.limit-reason::placeholder{color:#79818c}.flow-modal-limit .flow-primary{margin-top:20px;height:48px}.flow-primary:disabled{opacity:.5;cursor:default}
+
+.long-flow-scroll>.flow-frame-8,.long-flow-scroll>.flow-frame-9{height:900px}
+.flow-resubmitted [data-node-id="374:21893"],.flow-resubmitted [data-node-id="374:21894"]{height:257px}
+.flow-resubmitted [data-node-id="374:21897"]{height:56px}
+.flow-resubmitted [data-node-id="374:21900"]{top:147px}
+.flow-resubmitted [data-node-id="374:21904"]{top:149px}
+.flow-resubmitted [data-node-id="374:21905"]{height:46px}
+.flow-resubmitted [data-node-id="374:21895"]{top:202px}
+.flow-frame-10 [data-node-id="377:24582"],.flow-frame-10 [data-node-id="377:24617"]{background:transparent;padding:0}

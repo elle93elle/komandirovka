@@ -31,9 +31,9 @@ const imgFrame1948754641 = `${assetPathPrefix}/94a79.svg`;
 const imgEllipse12 = `${assetPathPrefix}/870cb.svg`;
 const imgGroup4 = `${assetPathPrefix}/d6503.svg`;
 
-export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument}) {
-  return (<LongScreen>
-    <div className="bg-[#f9fafa] overflow-clip relative rounded-[32px] w-full h-[1031px] flow-frame-9" data-node-id="374:21716" data-name="9">
+export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument,editing=false,changed=false,history=[["Командировка согласована","Вчера, 14:33"],["Заявка отправлена на согласование","Вчера, 12:08"]]}) {
+  return (<LongScreen startTop={editing?(changed?149:172):94}>
+    <div className={`bg-[#f9fafa] overflow-clip relative rounded-[32px] w-full h-[1031px] flow-frame-9 ${history[0][0].includes('повторное')?'flow-resubmitted':''} ${editing?changed?'flow-edit-page flow-edit-changed':'flow-edit-page flow-edit-initial':''}`} data-node-id="374:21716" data-name="9">
       <div className="absolute bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] flex flex-col h-[844px] items-start justify-between left-[28px] px-[16px] py-[20px] rounded-[28px] top-[28px] w-[80px]" data-node-id="374:21717" data-name="Side bar">
         <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full" data-node-id="374:21718" data-name="Side bar">
           <div className="relative shrink-0 size-[40px]" data-node-id="374:21719" data-name="Logo">
@@ -69,13 +69,11 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
       </div>
       <div className="absolute content-stretch flex items-center justify-between left-[136px] top-[32px] w-[1276px]" data-node-id="374:21753" data-name="Top bar">
         <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:21754" data-name="Bread crumbs">
-          <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21755">
-            Мои командировки
-          </p>
+          <button type="button" data-nav-trips="true" className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21755">Мои командировки</button>
           <div className="relative shrink-0 size-[16px]" data-node-id="374:21756">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame35} />
           </div>
-          <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21760">{trip.title}</p>
+          <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21760">{editing?'Редактирование поездки':trip.title}</p>
         </div>
         <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:21761" data-name="Profile">
           <div className="[word-break:break-word] content-stretch flex flex-col font-['Neue_Haas_Unica:Regular'] gap-[4px] items-end leading-none not-italic relative shrink-0 text-[16px] w-[76px]" data-node-id="374:21762">
@@ -93,7 +91,8 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
           </div>
         </div>
       </div>
-      <div className="absolute content-stretch flex gap-[28px] items-start left-[136px] top-[94px]" data-node-id="374:21771" data-name="Content">
+      {editing&&<header className="edit-trip-title"><h1>{changed?'Проверьте данные':'Измените данные поездки'}</h1>{!changed&&<p>Редактирование поездки требует повторного согласования</p>}</header>}
+<div className="absolute content-stretch flex gap-[28px] items-start left-[136px] top-[94px]" data-node-id="374:21771" data-name="Content">
         <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-[802px]" data-node-id="374:21772">
           <div className="bg-white content-stretch drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] flex flex-col items-start p-[36px] relative rounded-[28px] shrink-0 w-full" data-node-id="374:21773" data-name="Main info">
             <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0 w-full" data-node-id="374:21774">
@@ -150,7 +149,7 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
               <div className="content-stretch flex items-center relative shrink-0" data-node-id="374:21799">
                 <p className="[word-break:break-word] font-['Tinkoff_Sans:Medium'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[24px] tracking-[-0.72px] whitespace-nowrap" data-node-id="374:21800">
                   Транспорт
-                </p>
+                </p>{editing&&changed&&trip.flight.overLimit&&<span className="transport-over-limit">Выше лимита</span>}
               </div>
               <button type="button"  className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#428bf9] text-[16px] text-right tracking-[-0.48px] whitespace-nowrap" data-node-id="374:21801" onClick={()=>onEdit('flight')}>
                 Редактировать
@@ -364,20 +363,12 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
               История
             </p>
             <div className="[word-break:break-word] absolute content-stretch flex flex-col gap-[4px] h-[33px] items-start left-[62px] not-italic top-[76px] w-[309px]" data-node-id="374:21897">
-              <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[16px] w-full" data-node-id="374:21898">
-                Командировка согласована
-              </p>
-              <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.1] relative shrink-0 text-[#79818c] text-[14px] w-full" data-node-id="374:21899">
-                Вчера, 14:33
-              </p>
+              <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[16px] w-full" data-node-id="374:21898">{history[0][0]}</p>
+              <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.1] relative shrink-0 text-[#79818c] text-[14px] w-full" data-node-id="374:21899">{history[0][1]}</p>
             </div>
             <div className="[word-break:break-word] absolute content-stretch flex flex-col gap-[4px] h-[39px] items-start left-[62px] not-italic top-[129px] w-[136px]" data-node-id="374:21900">
-              <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21901">
-                Заявка отправлена на согласование
-              </p>
-              <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.1] min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="374:21902">
-                Вчера, 12:08
-              </p>
+              <p className="font-['Neue_Haas_Unica:Medium'] leading-[normal] relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21901">{history[1][0]}</p>
+              <p className="font-['Neue_Haas_Unica:Regular'] leading-[1.1] min-w-full relative shrink-0 text-[#79818c] text-[14px] w-[min-content]" data-node-id="374:21902">{history[1][1]}</p>
             </div>
             <div className="absolute left-[37px] size-[8px] top-[79px]" data-node-id="374:21903">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse22} />
@@ -434,7 +425,7 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
               </div>
             </div>
           </div>
-          <div className="drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] h-[234px] overflow-clip relative rounded-[24px] shrink-0 w-full" data-node-id="374:21922" data-name="Expences">
+          {!editing&&(<div className="drop-shadow-[0px_0px_4.5px_rgba(147,147,147,0.22)] h-[234px] overflow-clip relative rounded-[24px] shrink-0 w-full" data-node-id="374:21922" data-name="Expences">
             <div className="absolute bg-white h-[361px] left-0 rounded-[16px] shadow-[0px_0px_9px_0px_rgba(147,147,147,0.22)] top-0 w-[446px]" data-node-id="374:21923" />
             <p className="[word-break:break-word] absolute font-['Tinkoff_Sans:Medium'] leading-[1.1] left-[36px] not-italic text-[#333] text-[24px] top-[36px] tracking-[-0.24px] w-[340px]" data-node-id="374:21924">
               Документы
@@ -490,7 +481,7 @@ export default function TripDetails({trip,onEdit,onSubmit,onHistory,onDocument})
                 </div>
               </div>
             </div>
-          </div>
+          </div>)}{editing&&changed&&<button className="edit-trip-submit flow-primary" onClick={onSubmit}>Отправить на согласование</button>}
         </div>
       </div>
     </div>

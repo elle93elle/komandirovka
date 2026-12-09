@@ -73,9 +73,7 @@ export default function HotelSearch({onClose,onChoose,tripTitle,city,dates,offic
       </div>
       <div className="absolute content-stretch flex items-center justify-between left-[136px] top-[32px] w-[1276px]" data-node-id="374:21051" data-name="Top bar">
         <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:21052" data-name="Bread crumbs">
-          <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21053">
-            Мои командировки
-          </p>
+          <button type="button" data-nav-trips="true" className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21053">Мои командировки</button>
           <div className="relative shrink-0 size-[16px]" data-node-id="374:21054">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame35} />
           </div>

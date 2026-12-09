@@ -61,9 +61,7 @@ export default function TripReview({trip,onEdit,onSubmit,onHistory,onDocument}) 
       </div>
       <div className="absolute content-stretch flex items-center justify-between left-[136px] top-[32px] w-[1276px]" data-node-id="374:21556" data-name="Top bar">
         <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-node-id="374:21557" data-name="Bread crumbs">
-          <p className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21558">
-            Мои командировки
-          </p>
+          <button type="button" data-nav-trips="true" className="[word-break:break-word] font-['Neue_Haas_Unica:Regular'] leading-[1.2] not-italic relative shrink-0 text-[#333] text-[16px] whitespace-nowrap" data-node-id="374:21558">Мои командировки</button>
           <div className="relative shrink-0 size-[16px]" data-node-id="374:21559">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame35} />
           </div>

@@ -1,7 +1,7 @@
 import React,{useEffect,useId,useRef} from 'react';
 import './Flow.css';
 
-export default function Modal({title,onClose,children,centered=false}:{centered?:boolean;title:string;onClose:()=>void;children:React.ReactNode}){
+export default function Modal({title,onClose,children,centered=false,variant='default'}:{variant?:string;centered?:boolean;title:string;onClose:()=>void;children:React.ReactNode}){
  const ref=useRef<HTMLElement>(null),id=useId(),close=useRef(onClose);
  close.current=onClose;
  useEffect(()=>{
@@ -12,7 +12,7 @@ export default function Modal({title,onClose,children,centered=false}:{centered?
    for(const sibling of branch.parentElement.children){if(sibling!==branch&&sibling instanceof HTMLElement){backgrounds.push([sibling,sibling.inert]);sibling.inert=true}}
    branch=branch.parentElement;
   }
-  ref.current?.focus();
+  ref.current?.focus({preventScroll:true});
   const handle=(e:KeyboardEvent)=>{
    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close.current()}
    if(e.key==='Tab'){
@@ -23,7 +23,7 @@ export default function Modal({title,onClose,children,centered=false}:{centered?
    }
   };
   window.addEventListener('keydown',handle);
-  return()=>{window.removeEventListener('keydown',handle);backgrounds.forEach(([element,inert])=>element.inert=inert);if(previous?.isConnected)previous.focus()};
+  return()=>{window.removeEventListener('keydown',handle);backgrounds.forEach(([element,inert])=>element.inert=inert);if(previous?.isConnected)previous.focus({preventScroll:true})};
  },[]);
- return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className={`flow-modal ${centered?'flow-modal-centered':''}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>×</button><h2 id={id}>{title}</h2>{children}</section></div>;
+ return <div className="flow-modal-backdrop" onClick={onClose}><section ref={ref} tabIndex={-1} className={`flow-modal ${centered?'flow-modal-centered':''} flow-modal-${variant}`} role="dialog" aria-modal="true" aria-labelledby={id} onClick={e=>e.stopPropagation()}><button className="flow-modal-close" aria-label="Закрыть окно" onClick={onClose}>{variant==='limit'?<img src="./assets/flow/14/de532.svg" width="20" height="20" alt=""/>:'×'}</button><h2 id={id}>{title}</h2>{children}</section></div>;
 }
